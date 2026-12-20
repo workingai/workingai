@@ -101,9 +101,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   // 1. 현재 폴더 위치 분석 (워크숍 하위 폴더 여부 확인)
-  const workshopMatch = window.location.pathname.match(/\/(workshop01|gptwork|workshop02|ssg)(?:\/|$)/);
+  const workshopMatch = window.location.pathname.match(/\/(workshop01|gptwork|workshop02|ssg|bizpro)(?:\/|$)/);
   const isSubdir = Boolean(workshopMatch);
-  const prefix = /\/ssg\/day2(?:\/|$)/.test(window.location.pathname) ? '../../' : (isSubdir ? '../' : '');
+  const prefix = /\/(?:ssg\/day2|bizpro\/[^/]+)(?:\/|$)/.test(window.location.pathname) ? '../../' : (isSubdir ? '../' : '');
 
   // 2. 공통 navbar.html 로드 (캐시 방지를 위해 버전 쿼리 추가)
   fetch(prefix + 'navbar.html?v=15')
@@ -118,7 +118,7 @@ document.addEventListener('DOMContentLoaded', () => {
         processedHtml = processedHtml
           .replace(/href="index\.html"/g, 'href="' + prefix + 'index.html"')
           .replace(/href="mulcam01\.html"/g, 'href="' + prefix + 'mulcam01.html"')
-          .replace(/href="(workshop01|gptwork|workshop02|ssg)\//g, 'href="' + prefix + '$1/')
+          .replace(/href="(workshop01|gptwork|workshop02|ssg|bizpro)\//g, 'href="' + prefix + '$1/')
           .replace(/src="images\//g, 'src="' + prefix + 'images/');
       }
 
@@ -137,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
       // 워크숍 실습 화면(ws01_index.html 제외)에서만 상단 네비게이션 좌우 끝 정렬 및 메뉴 간소화 적용
       const pathname = window.location.pathname;
-      const isWorkshopSubpage = isSubdir && !pathname.includes('ws01_index.html');
+      const isPro2612Index = /\/bizpro\/pro_2612(?:\/(?:index(?:\.html)?)?)?$/.test(pathname);
+      const isWorkshopSubpage = isSubdir && !pathname.includes('ws01_index.html') && !isPro2612Index;
       if (isWorkshopSubpage) {
         // 1. 네비게이션 컨테이너를 전체 너비로 변경
         const navContainer = placeholder.querySelector('nav > div');
@@ -293,7 +294,7 @@ function initNavbar(isSubdir, rootPrefix = isSubdir ? '../' : '') {
       const text = anchor.textContent.trim();
       const href = anchor.getAttribute('href') || '';
       const destination = new URL(anchor.href, window.location.href);
-      const isEmployeeDestination = /\/(workshop01|gptwork|workingai_v1)(?:\/|$)/.test(destination.pathname);
+      const isEmployeeDestination = /\/(workshop01|gptwork|workingai_v1|bizpro)(?:\/|$)/.test(destination.pathname);
       if ((text === '직장인 AI' || isEmployeeDestination) &&
           localStorage.getItem('workbook_access_code') === 'mkt1008') {
         e.preventDefault();

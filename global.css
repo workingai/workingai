@@ -39,3 +39,10 @@ aside a {
 aside p {
   font-size: 11px !important; /* text-[11px] equivalent */
 }
+
+/* Workbook content alignment: reserve only the sidebar and equal outer gutters. */
+.workbook-layout{min-width:0;min-height:0;gap:0!important;}
+.workbook-main{min-width:0!important;min-height:0;max-width:none!important;margin-left:0!important;margin-right:0!important;padding-left:16px!important;padding-right:16px!important;box-sizing:border-box;}
+.workbook-main > #activity,.workbook-main > #context{width:100%;max-width:none!important;margin-left:0!important;margin-right:0!important;}
+@media(min-width:768px){.workbook-main{padding-left:24px!important;padding-right:24px!important;}}
+@media(min-width:1024px){.workbook-layout > .workbook-main{flex:1 1 0%!important;width:auto!important;}}

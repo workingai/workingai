@@ -65,71 +65,6 @@
       class="w-full h-full object-contain md:object-cover md:object-center block">
   </section>
 
-  <!-- New Open Announcement Floating Popup Wrapper -->
-  <div id="new-open-popup-wrapper" hidden class="fixed top-[75px] left-0 w-full pointer-events-none z-40 transition-all duration-300">
-    <div class="max-w-[1200px] mx-auto px-6 relative w-full">
-      <div id="new-open-popup" class="absolute right-6 top-0 pointer-events-auto w-full max-w-[360px] bg-white rounded-3xl shadow-2xl overflow-hidden transform transition-all duration-300 border border-neutral-200">
-        <!-- Green Header -->
-        <div class="bg-[#125633] px-6 py-5 flex items-center justify-between">
-          <h4 class="text-2xl font-bold text-white tracking-tight">
-            리뉴얼 오픈 안내
-          </h4>
-          <button onclick="closeNewOpenPopup()" class="text-white/80 hover:text-white transition-colors focus:outline-none" aria-label="닫기">
-            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path>
-            </svg>
-          </button>
-        </div>
-        <!-- White Body -->
-        <div class="p-6 flex flex-col gap-5">
-          <!-- Text Paragraph -->
-          <div>
-            <p class="text-[17px] font-bold text-neutral-800 leading-snug">
-              실습을 위한 페이지는<br>동일하게 접속 가능합니다.
-            </p>
-          </div>
-          
-          <hr class="border-neutral-200">
-          
-          <!-- Item 1 -->
-          <div class="flex items-start gap-3.5">
-            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#125633] text-white flex items-center justify-center font-bold text-sm">
-              1
-            </div>
-            <div class="flex-1 flex flex-col gap-2">
-              <p class="text-[14px] font-bold text-neutral-800 leading-snug">
-                노션 링크 입력 시<br>새주소로 자동 연결 됩니다.
-              </p>
-              <div class="bg-[#F2F5F3] rounded-lg px-3 py-2 text-xs font-semibold text-[#125633] tracking-tight">
-                www.workingai.kr/... &rarr; wb.workingai.kr/...
-              </div>
-            </div>
-          </div>
-          
-          <hr class="border-neutral-200">
-          
-          <!-- Item 2 -->
-          <div class="flex items-start gap-3.5">
-            <div class="flex-shrink-0 w-8 h-8 rounded-full bg-[#125633] text-white flex items-center justify-center font-bold text-sm">
-              2
-            </div>
-            <div class="flex-1">
-              <p class="text-[14px] font-bold text-neutral-850 leading-relaxed">
-                2026년 6월부터 적용된 워크북은<br>
-                상단의 <span class="text-[#125633] font-extrabold">직장인 AI</span> 메뉴를 클릭하면<br>
-                접속 가능합니다.<br>
-                강의 중 안내 받은<br>
-                비밀번호나 개인접속코드로<br>
-                로그인해주세요.
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-
-
   <!-- Main Container (Full Width for Alternating Backgrounds) -->
   <main class="w-full flex-1 flex flex-col">
 
@@ -666,8 +601,9 @@
 
     function saveLoginCode(code) {
       courseLoginCompleted = true;
-      const course = new URL(pendingRedirectUrl || 'workshop01/ws01_index.html', location.href).pathname.split('/')[1];
-      if (['gptwork', 'workshop01'].includes(course)) localStorage.setItem('workbook_course_login_' + course, 'true');
+      const coursePath = new URL(pendingRedirectUrl || 'workshop01/ws01_index.html', location.href).pathname;
+      const course = coursePath.startsWith('/bizpro/pro_2612/') ? 'pro_2612' : coursePath.split('/')[1];
+      if (['gptwork', 'workshop01', 'pro_2612'].includes(course)) localStorage.setItem('workbook_course_login_' + course, 'true');
       localStorage.setItem('workbook_logged_in', 'true');
       localStorage.setItem('workbook_access_code', code);
       localStorage.setItem('gas_api_url', GAS_API_URL);
@@ -739,10 +675,10 @@
         const key = route.startsWith('/ssg/day2/') ? 'ssg_authenticated_261021' : route.startsWith('/ssg/') ? 'ssg_authenticated_261015' : null;
         if (key && localStorage.getItem(key) === 'true') { location.href = destination.href; return; }
         const code = localStorage.getItem('workbook_access_code');
-        const course = route.split('/')[1];
+        const course = route.startsWith('/bizpro/pro_2612/') ? 'pro_2612' : route.split('/')[1];
         const loggedIn = localStorage.getItem('workbook_logged_in') === 'true';
         const personalLogin = loggedIn && code && !['workingai', 'mkt1008'].includes(code.toLowerCase());
-        if (['gptwork', 'workshop01'].includes(course) && loggedIn &&
+        if (['gptwork', 'workshop01', 'pro_2612'].includes(course) && loggedIn &&
             (localStorage.getItem('workbook_course_login_' + course) === 'true' || personalLogin)) {
           localStorage.setItem('workbook_course_login_' + course, 'true');
           location.href = destination.href;
@@ -776,7 +712,9 @@
         let targetUrl = pendingRedirectUrl;
         const classIdInput = document.getElementById('input-pwd').value.trim();
         const codeInput = document.getElementById('input-login-code').value.trim();
-        if (classIdInput && codeInput && targetUrl.includes('ws01_index.html')) {
+        if (classIdInput && codeInput && /(?:^|\/)bizpro\/pro_2612\/(?:index(?:\.html)?|ws01_index\.html)(?=[?#]|$)/.test(targetUrl)) {
+          targetUrl = targetUrl.replace(/(bizpro\/pro_2612\/)(?:index(?:\.html)?|ws01_index\.html)(?=[?#]|$)/, '$1p1_warmup.html');
+        } else if (classIdInput && codeInput && targetUrl.includes('ws01_index.html')) {
           targetUrl = targetUrl.replace('ws01_index.html', '01_wamingup.html');
         }
         window.location.href = targetUrl;
@@ -1058,37 +996,6 @@
       });
     });
 
-    const newOpenPopupStorageKey = 'workingai_new_open_popup_closed_date';
-
-    function getPopupToday() {
-      const now = new Date();
-      return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;
-    }
-
-    const newOpenPopupWrapper = document.getElementById('new-open-popup-wrapper');
-    if (newOpenPopupWrapper) {
-      let closedToday = false;
-      try {
-        closedToday = localStorage.getItem(newOpenPopupStorageKey) === getPopupToday();
-      } catch (error) {
-        // 저장소가 제한되어 있어도 팝업은 표시합니다.
-      }
-      newOpenPopupWrapper.hidden = closedToday;
-    }
-
-    function closeNewOpenPopup() {
-      try {
-        localStorage.setItem(newOpenPopupStorageKey, getPopupToday());
-      } catch (error) {
-        // 저장소가 제한되어 있어도 현재 팝업은 닫습니다.
-      }
-      const wrapper = document.getElementById('new-open-popup-wrapper');
-      if (wrapper) {
-        wrapper.style.opacity = '0';
-        wrapper.style.transform = 'translateY(-10px)';
-        setTimeout(() => wrapper.remove(), 300);
-      }
-    }
   </script>
 
   <!-- KakaoTalk 오픈채팅 플로팅 버튼 -->
