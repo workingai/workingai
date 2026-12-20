@@ -1,0 +1,118 @@
+.workbook-page-header{margin-bottom:20px!important;flex-shrink:0}.workbook-part-badge{display:table!important;background:#2A6B52!important;color:#fff!important;border:0!important;border-radius:999px!important;padding:6px 16px!important;margin:0 0 10px!important;font:800 12px/1.5 Pretendard,-apple-system,sans-serif!important;letter-spacing:0!important;text-transform:none!important}.workbook-practice-title{font:800 30px/1.35 Pretendard,-apple-system,sans-serif!important;letter-spacing:-.03em!important;margin:0!important;color:#1A1A18!important}.workbook-practice-box{background:white;border:1px solid #DDDBD5;border-radius:16px;padding:24px;min-width:0;margin-top:20px}main button.workbook-copy-button{background:#2A6B52!important;color:white!important;border:1px solid #2A6B52!important;border-radius:8px!important;padding:10px 18px!important;font:700 14px/1.5 Pretendard,-apple-system,sans-serif!important}main button.workbook-copy-button *{color:inherit!important}main button.workbook-copy-button:hover{background:#1D4E3A!important}main button.workbook-copy-button:focus-visible{outline:2px solid #2A6B52;outline-offset:3px}@media(max-width:640px){.workbook-practice-title{font-size:24px!important}.workbook-practice-box{padding:16px}}
+.workbook-title-row{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%}.workbook-title-row h1{flex:1;min-width:0}.workbook-title-row .skill-tabs{flex-shrink:0;display:flex;gap:8px;margin:0!important}.workbook-copy-actions{display:flex!important;justify-content:flex-end!important;align-items:center;align-self:stretch;width:100%;box-sizing:border-box;margin-top:16px;padding-top:4px;clear:both}.workbook-copy-actions>.workbook-copy-button{margin:0!important;flex:0 0 auto}.guide-body>.workbook-copy-actions{margin-top:20px}@media(max-width:640px){.workbook-title-row{flex-wrap:wrap}.workbook-title-row .skill-tabs{margin-left:0}}
+
+/* Codex practice and mini project: shared large-box layout. */
+[hidden]{display:none!important}.lab-main{flex:1;min-width:0;overflow-y:auto;padding:30px 32px;color:#1A1A18;font:15px/1.75 Pretendard,-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif}.lab-main header>p{color:#605E59;margin:12px 0 0}.lab-main .lab-box{margin-top:0;padding:24px}.lab-resource-heading{display:flex;align-items:center;justify-content:space-between;gap:20px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #DDDBD5}.lab-resource-heading h2{font-size:17px;font-weight:800;margin:0 0 5px}.lab-resource-heading p{font-size:13px;color:#605E59;margin:0}.lab-main .workbook-resource-button{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:11px 16px;white-space:nowrap;border:1px solid #DDDBD5;border-radius:8px;background:#F2F8F5;color:#1D4E3A;font-size:13px;font-weight:750}.lab-main button{font:700 14px/1.5 Pretendard,-apple-system,sans-serif;cursor:pointer}.lab-tabs{display:flex;gap:8px;flex-shrink:0}.lab-main .lab-tabs button{padding:10px 15px;border:1px solid #DDDBD5;border-radius:9px;background:white;color:#2A6B52}.lab-main .lab-tabs button[aria-selected=true]{background:#2A6B52;color:white;border-color:#2A6B52}.lab-main button:focus-visible,.lab-main a:focus-visible{outline:2px solid #2A6B52;outline-offset:3px}.lab-steps{display:flex;gap:16px;align-items:stretch}.lab-step{flex:1;min-width:0;background:#F8F7F4;border:1px solid #DDDBD5;border-radius:12px;overflow:hidden}.lab-step.active{flex:4;background:white}.lab-step-head{display:flex;flex-direction:column;gap:8px;width:100%;min-height:100px;text-align:left;padding:18px 20px;background:#F8F7F4;border:0;border-radius:0}.active>.lab-step-head{background:#E6F2ED}.lab-step-head strong{font-size:17px;font-weight:800;color:#2A6B52}.lab-step-head span{font-size:14px;line-height:1.6;word-break:keep-all}.lab-step-body{padding:22px}.lab-step-body>p{margin:0 0 18px}.lab-step-body ol,.lab-step-body ul{padding-left:22px;list-style:revert;margin:0 0 20px}.lab-step-body li{margin-bottom:10px}.lab-label{display:block;font-size:13px;font-weight:700;margin:18px 0 8px}.lab-main textarea.lab-prompt{display:block;box-sizing:border-box;width:100%;height:390px;min-height:200px;resize:vertical;border:1px solid #DDDBD5;border-radius:9px;padding:16px;background:white;color:#1A1A18;font:15px/1.8 Pretendard,-apple-system,sans-serif;letter-spacing:-.02em}.lab-main textarea:focus{outline:2px solid #2A6B52;outline-offset:1px}.lab-controls{display:flex;justify-content:space-between;gap:10px;margin-top:24px;padding-top:16px;border-top:1px solid #E5E3DF}.lab-controls button{border:1px solid #DDDBD5;background:#F2F8F5;color:#2A6B52;padding:9px 14px;border-radius:8px}.lab-hint{padding:14px 16px;background:#F8F7F4;border-radius:9px;font-size:13px;line-height:1.8;color:#605E59}.lab-check{margin-top:24px;font-size:13px;border-top:1px solid #DDDBD5;padding-top:16px}.lab-check summary{cursor:pointer;font-weight:700;margin-bottom:12px}.lab-copy-status{font-size:13px;color:#2A6B52;min-height:22px;margin:16px 0 0}.lab-next-link{display:inline-block;color:#2A6B52;font-weight:750;text-decoration:underline;margin:12px 0}.lab-idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}.lab-main .lab-idea{display:flex;flex-direction:column;gap:9px;padding:16px;text-align:left;background:white;border:1px solid #DDDBD5;border-radius:10px;min-width:0}.lab-idea>span{font-size:24px}.lab-idea strong{font-size:14px;line-height:1.6;word-break:keep-all}.lab-idea small{font-size:12px;font-weight:400;line-height:1.7;color:#605E59}.lab-main .lab-idea[aria-pressed=true]{background:#F2F8F5;border-color:#2A6B52;box-shadow:inset 0 0 0 1px #2A6B52}.lab-upgrades{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0}.lab-main .lab-upgrades button{padding:10px 13px;border:1px solid #DDDBD5;border-radius:8px;background:white}.lab-main .lab-upgrades button[aria-pressed=true]{background:#E6F2ED;border-color:#2A6B52;color:#1D4E3A}@media(max-width:1100px){.lab-main .workbook-title-row{flex-wrap:wrap}.lab-main .lab-tabs{margin-left:auto!important}}@media(max-width:800px){.lab-steps{flex-direction:column}.lab-step-head{min-height:75px}.lab-main{padding:24px 16px}.lab-step-body{padding:18px}.lab-resource-heading{flex-wrap:wrap;gap:14px}.lab-main .lab-box{padding:18px}.lab-resource-heading .workbook-resource-actions{margin-left:auto}.lab-main textarea.lab-prompt{height:360px}}@media(max-width:1023px){body:has(.lab-main){height:auto!important;overflow:auto!important}.lab-main{overflow:visible}}@media(max-width:560px){.lab-idea-grid{grid-template-columns:1fr}.lab-main .lab-tabs{flex-wrap:wrap}.lab-main .lab-idea{gap:5px}.lab-main .lab-tabs button{font-size:13px}.lab-step-body{padding:16px}.lab-main textarea.lab-prompt{font-size:14px}.lab-main .lab-box{padding:16px}}
+
+/* Shared workbook shell. Reserve the actual navbar slot once, including on file://. */
+#navbar-placeholder{min-height:64px;flex:0 0 auto}
+body.wb-page{margin:0;display:flex;flex-direction:column;height:100vh;box-sizing:border-box;padding-top:5px;background:#F2F1EE;font-family:Pretendard,-apple-system,BlinkMacSystemFont,sans-serif}
+.wb-page>div:has(>aside){display:flex;flex-direction:row;flex:1;min-height:0;min-width:0}
+.wb-page>div>aside{flex:0 0 256px;width:256px;max-width:100%;overflow:auto;background:#fff;box-sizing:border-box}
+.wb-page aside .hidden{display:none}
+.wb-page main.wb-content{flex:1;min-width:0;min-height:0;overflow:auto!important;padding:40px 40px 32px!important;box-sizing:border-box;color:#1a1a18}
+.wb-content *{box-sizing:border-box}
+.wb-content>.workbook-page-header{display:block!important;margin:0 0 20px!important;padding:0}
+.wb-content .workbook-page-header .mb-2:empty{display:none}
+.wb-content .workbook-title-row{display:block}
+.wb-content .workbook-practice-title{word-break:keep-all}
+.wb-content .workbook-page-header:has(+.wb-tabs){margin-bottom:0!important}
+.wb-content .wb-tabs,.wb-content .workbook-title-row .wb-tabs{display:flex!important;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px!important;padding:0!important;border:0!important;background:none!important;margin:12px 0 20px!important;flex:none}
+.wb-content .workbook-title-row .wb-tabs{margin-bottom:0!important}
+.wb-page .wb-content .wb-tabs>button{flex:0 1 auto!important;width:auto!important;min-height:40px;cursor:pointer;background:#fff!important;color:#1D4E3A!important;border:1px solid #DDDBD5!important;border-radius:8px!important;padding:9px 16px!important;font:700 14px/1.5 Pretendard,sans-serif!important;box-shadow:none!important}
+.wb-page .wb-content .wb-tabs>button:is([aria-selected=true],[aria-pressed=true],.on){background:#2A6B52!important;border-color:#2A6B52!important;color:white!important}
+.wb-content .wb-tabs>button:focus-visible{outline:2px solid #2A6B52;outline-offset:2px}
+.wb-content :is(#skill-page-desc,#agent-description){font-size:14px;color:#605e59;margin:12px 0 0}
+.wb-content :is(.workbook-practice-box,.wb-card),.wb-content>.workbook-resource-box,.wb-content #lessons>section{margin:0!important;background:#fff!important;border:1px solid #dddbd5!important;border-radius:16px!important;padding:24px!important;min-width:0;box-shadow:none!important;flex:none;overflow:visible}
+.wb-content .workbook-resource-heading,.wb-content .lab-resource-heading,.wb-content .notebook-heading{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-bottom:16px!important;margin:0 0 20px!important;border-bottom:1px solid #dddbd5}
+.wb-content :is(.workbook-resource-heading,.lab-resource-heading,.notebook-heading) h2,.wb-content #lessons h2,.wb-content .wb-card>h2{font:800 20px/1.45 Pretendard,sans-serif!important;margin:0 0 4px!important;word-break:keep-all}
+.wb-content .wb-card>p:first-of-type{margin:0 0 20px;padding-bottom:16px;border-bottom:1px solid #dddbd5;font-size:14px}
+.wb-content .wb-card .builder{border:0;margin:0;padding:0}
+.wb-content .wb-card .news-grid{margin:0}
+.wb-content .news-box h2,.wb-content .panel-head h2{font-size:17px}
+.wb-content .news-main #news-copy-prompt{width:fit-content;justify-self:end}
+.wb-content :is(.lab-steps,.warmup-steps,.guide-horizontal){gap:20px}
+.wb-content :is(.lab-step,.warmup-card,.guide-step){border:1px solid #dddbd5;border-radius:18px;min-width:0}
+.wb-content :is(.lab-step-head,.warmup-head,.guide-step-head){background:#f8f7f4!important}
+.wb-content .active>:is(.lab-step-head,.warmup-head,.guide-step-head){background:#eaf2ee!important}
+.wb-content :is(.lab-step-body,.warmup-body,.guide-step-body){padding:24px}
+.wb-content #skill-1-1>.lab-step-head{display:none}
+.wb-content #skill-1-1{border:none;border-radius:0}
+.wb-content #skill-1-1 .lab-step-body{padding:0}
+.wb-content button:is(.copy,.workbook-copy-button,#news-copy-prompt){margin-left:auto;background:#2a6b52!important;color:white!important;border:1px solid #2a6b52!important;border-radius:8px!important;padding:10px 18px!important;font:700 14px/1.5 Pretendard,sans-serif!important}
+.wb-content .workbook-resource-button:not(.hidden){border:1px solid #dddbd5!important;background:white!important;color:#1d4e3a!important;border-radius:8px!important}
+@media(max-width:1023px){
+ body.wb-page{height:auto!important;overflow:auto!important}
+ .wb-page>div:has(>aside){flex-direction:column}
+ .wb-page>div>aside{flex:none;width:100%;max-height:24vh;overflow:auto}
+ .wb-page main.wb-content{padding:32px 16px!important;overflow:visible!important;flex:none}
+ .wb-content :is(.lab-steps,.guide-horizontal){flex-direction:column}
+ .wb-content :is(.warmup-steps){grid-template-columns:minmax(0,1fr)!important}
+ .wb-content :is(.lab-step,.guide-step){flex:none!important;width:100%}
+ .wb-content :is(.lab-step-body,.warmup-body,.guide-step-body){padding:18px}
+}
+@media(max-width:640px){
+ .wb-content :is(.workbook-practice-box,.wb-card),.wb-content>.workbook-resource-box,.wb-content #lessons>section{padding:16px!important}
+ .wb-content :is(.workbook-resource-heading,.lab-resource-heading,.notebook-heading) h2,.wb-content #lessons h2,.wb-content .wb-card>h2{font-size:18px!important}
+ .wb-content :is(.workbook-resource-actions,.lab-resource-heading){max-width:100%;flex-wrap:wrap}
+ .wb-content :is(.news-body,.fields){padding:12px}
+ .wb-content .wb-card{overflow-wrap:anywhere}
+}
+.wb-page .wb-content>.workbook-resource-box{display:flex;flex-direction:column;flex-shrink:0!important}
+.wb-page main .workbook-resource-heading>div:first-child{flex:1 1 260px;min-width:0}
+.wb-page main .workbook-resource-heading>.workbook-resource-actions{display:flex;gap:10px;flex-wrap:wrap}
+.wb-content .steps>.card{border:1px solid #dddbd5;border-radius:18px;overflow:hidden}
+.wb-content .steps>.card .card-head{background:#eaf2ee}
+.wb-content .steps>.card.opacity-60 .card-head{background:#f8f7f4}
+.wb-content .workbook-page-header .workbook-title-row .wb-tabs{margin:12px 0 0!important}
+.wb-page #ax .row:has(>.copy){justify-content:flex-end}
+.wb-page #ax .row>.copy{order:2}
+.wb-page #ax .row>.reset{order:1}
+.wb-page #ax .row>.status{order:0;margin-right:auto}
+.wb-page #ax .row>.copy{margin-left:0}
+.wb-page .wb-content .guide-step:only-child>.guide-step-head{display:none}
+.wb-page .wb-content .guide-step:only-child{border:none}
+.wb-page .wb-content .wb-tabs>button:hover{border-color:#2a6b52!important}
+.wb-page .wb-content .workbook-resource-button:hover{background:#e6f2ed!important}
+@media(max-width:767px){.wb-page main .workbook-resource-heading>div:first-child{flex:auto;width:100%}.wb-page .wb-content .workbook-resource-heading{align-items:flex-start;flex-direction:column}}
+
+.wb-content .steps .hidden{display:none!important}
+.wb-page .wb-content .steps .card-head h2{font-size:16px;cursor:pointer}
+.wb-content .steps .card-head h2:focus-visible{outline:2px solid #2a6b52}
+.wb-page .wb-content .warmup-steps .warmup-head{font-family:inherit;color:#1a1a18}
+.wb-page .wb-content .wb-tabs+section{min-width:0}
+.wb-page .wb-content .workbook-practice-title{padding:0}
+.wb-page .wb-content .workbook-part-badge{width:fit-content}
+.wb-page .wb-content .workbook-page-header>div:empty{display:none}
+
+
+/* Title and exercise tabs share a line whenever both fit. */
+.wb-page main.wb-content .workbook-page-header .workbook-title-row{
+ display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 20px;width:100%
+}
+.wb-page .wb-content .workbook-title-row>.workbook-practice-title{
+ flex:0 1 auto;min-width:0;word-break:keep-all
+}
+.wb-page main.wb-content .workbook-page-header .workbook-title-row>.wb-tabs{
+ flex:0 1 auto;min-width:0;width:auto;max-width:100%;justify-content:flex-end;margin:0 0 0 auto!important
+}
+.wb-page .wb-content .workbook-title-row .wb-tabs>button{white-space:nowrap}
+.wb-page main.wb-content button.wb-reset{
+ display:inline-flex!important;align-items:center;justify-content:center;
+ width:34px!important;height:34px!important;min-height:34px!important;min-width:34px!important;flex:none;
+ background:transparent!important;color:#51665c!important;cursor:pointer;box-shadow:none!important;
+ border:0!important;border-radius:50%!important;margin:0 6px 0 0!important;padding:0!important;order:1
+}
+.wb-page main.wb-content button.wb-reset:hover{background:#e6f2ed!important;color:#1d4e3a!important}
+.wb-page main.wb-content button.wb-reset:focus-visible{outline:2px solid #2a6b52;outline-offset:1px}
+.wb-page .wb-content .wb-reset svg{width:17px;height:17px}
+.wb-page .wb-content .wb-reset-feedback{font:500 12px/1.4 Pretendard,sans-serif;color:#2a6b52;order:0;overflow-wrap:anywhere;margin-right:6px}
+.wb-page main.wb-content :is(.workbook-copy-actions,.wb-copy-pair,.row):has(>.wb-reset){display:flex!important;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:0}
+.wb-page main.wb-content .wb-reset+button{order:2;margin-left:0!important}
+.wb-page #ax .row:has(>.wb-reset)>.status:empty{display:none}
+.wb-page .wb-content :is(.lab-step,.guide-step,.warmup-card):has(>[aria-expanded=false]){cursor:pointer}
+@media(max-width:700px){
+ .wb-page main.wb-content .workbook-page-header .workbook-title-row>.wb-tabs{width:100%;margin-left:0!important;justify-content:flex-start}
+ .wb-page main.wb-content .workbook-title-row .wb-tabs>button{padding:8px 12px!important}
+ .wb-page .wb-content .wb-reset-feedback{width:100%;text-align:right}
+}

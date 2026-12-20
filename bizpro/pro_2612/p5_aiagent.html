@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <script src="/employee-access.js"></script>
+  <link rel="icon" href="../../favicon.png?v=2" type="image/png">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WORKING AI · AI 회의록 생성기와 엑셀 대시보드</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Pretendard Font -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+  <link rel="stylesheet" href="../../global.css">
+  <!-- IBM Plex Mono Font -->
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              50: '#F2F8F5',
+              100: '#E6F2ED',
+              500: '#2A6B52',
+              600: '#1D4E3A',
+            },
+            neutral: {
+              50: '#F8F7F4',
+              100: '#F2F1EE',
+              200: '#E5E3DF',
+              300: '#DDDBD5',
+              400: '#B0AEA8',
+              500: '#8A8881',
+              600: '#605E59',
+              900: '#1A1A18',
+            }
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['IBM Plex Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+:root{--bg:#F2F1EE;--card:#fff;--line:#DDDBD5;--green:#2A6B52;--green-dark:#1D4E3A;--soft-green:#E6F2ED;--text:#1A1A18;--sub:#605E59;--soft:#F8F7F4}
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:var(--bg)}
+  </style>
+<style id="course-sidebar-style">
+.course-nav{display:flex;flex-direction:column;gap:18px;padding:4px 12px 20px;overflow-y:auto;min-height:0}.course-nav h2{font-size:12px;line-height:1.5;font-weight:800;color:#989994;margin:0 0 8px;padding:0 10px}.course-nav a{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:9px;font-size:14px;font-weight:500;color:#605E59;text-decoration:none;white-space:nowrap}.course-nav a:hover{background:#F8F7F4}.course-nav a[aria-current=page]{background:#E6F2ED;color:#1D4E3A;font-weight:800}.course-nav .nav-icon{font-size:19px;line-height:1}.course-nav a:focus-visible{outline:2px solid #2A6B52;outline-offset:-2px}@media(min-width:1024px){aside:has(.course-nav){min-height:0;overflow:hidden}.course-nav{flex:1}}@media(max-width:1023px){.course-nav{flex-direction:row;overflow-x:auto;gap:20px;padding:10px 12px;flex-shrink:0}.course-group{flex-shrink:0}.course-group-links{display:flex}.course-nav h2{margin-bottom:3px}}
+</style><style>
+[hidden]{display:none!important}.practice-tabs{display:flex;gap:8px;flex-wrap:wrap}.practice-tabs button{background:white;border:1px solid var(--line);color:var(--green)}.practice-tabs button[aria-pressed=true]{background:var(--green);color:white}.practice-intro{margin:20px 0;color:var(--sub);line-height:1.7}.practice-steps{display:flex;gap:16px;align-items:stretch}.practice-step{flex:1;min-width:0;border:1px solid var(--line);border-radius:16px;background:white;overflow:hidden}.practice-step.active{flex:4}.step-head{height:auto;min-height:90px;border-radius:0;width:100%;padding:20px;text-align:left;display:flex;flex-direction:column;gap:8px;background:var(--soft)}.active .step-head{background:var(--soft-green)}.step-head b{color:var(--green)}.step-body{padding:22px;line-height:1.8}.step-body p{margin-bottom:16px}.step-body label{margin-top:16px}.step-body ul,.step-body ol{padding-left:22px;margin-bottom:20px;list-style:revert}.step-body li{margin-bottom:10px}.step-next{display:block;margin-top:20px;background:var(--soft-green);color:var(--green)}.hint{background:var(--soft);padding:14px;border-radius:10px;font-size:14px}.idea-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:20px}.idea-grid>div{padding:20px;border:1px solid var(--line);border-radius:12px;background:white}.idea-grid p{font-size:14px;color:var(--sub);margin-top:8px}#copy-status{font-size:13px;color:var(--green)}@media(max-width:800px){.practice-steps{flex-direction:column}.idea-grid{grid-template-columns:1fr}.step-head{min-height:70px}}
+</style><style id="practice-typography">
+main,main button,main textarea,main input,main select{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif!important;letter-spacing:-.02em}
+main{font-size:15px;line-height:1.7;color:var(--text)}
+main h1{font-size:30px;font-weight:800;line-height:1.35;letter-spacing:-.035em;margin:0}
+main header>p:first-child{font-size:13px;font-weight:800;color:var(--green);margin:0 0 8px}
+main header>p:last-child{font-size:15px;font-weight:400;line-height:1.7;margin:12px 0 0;color:var(--sub)}
+main button{font-size:14px;line-height:1.5;font-weight:700;cursor:pointer;border:1px solid var(--line);padding:11px 18px;border-radius:8px}
+main button:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+main .practice-tabs button{border-radius:999px}
+main .step-head{border:0;border-radius:0;padding:20px;min-height:112px}
+main .step-head b{font-size:17px;font-weight:800;line-height:1.5}
+main .step-head span{font-size:14px;font-weight:700;line-height:1.6;word-break:keep-all}
+main .step-body{font-size:15px;line-height:1.8;font-weight:400}
+main .step-body label{display:block;font-size:13px;font-weight:700;line-height:1.6;margin:16px 0 8px}
+main textarea{display:block;box-sizing:border-box;width:100%;min-height:120px;border:1px solid var(--line);border-radius:9px;padding:16px;background:white;color:var(--text);font-size:15px;line-height:1.75;font-weight:400;resize:vertical;margin:0 0 16px}
+main textarea:focus{outline:2px solid var(--green);outline-offset:1px}
+main .primary{background:var(--green);color:white;border-color:var(--green)}
+main .primary:hover{background:var(--green-dark)}
+main .idea-grid b{font-size:16px;font-weight:800;line-height:1.6}
+main .idea-grid p,main .hint{font-size:14px;line-height:1.7;font-weight:400}
+@media(max-width:800px){main h1{font-size:24px}main .step-head{min-height:76px}}
+</style><link rel="stylesheet" href="workbook-ui.css"><style>
+.lab-step-body details{margin:14px 0;border:1px solid #dddbd5;border-radius:12px;padding:14px}
+.lab-step-body summary{font-weight:750;color:#1d4e3a;cursor:pointer}
+.lab-step-body details p{margin:10px 0}
+.lab-step-body{overflow-wrap:anywhere;word-break:keep-all}
+.lab-main .lab-step-body textarea.lab-prompt{height:300px;word-break:normal}
+.lab-main .lab-step-body details textarea.lab-prompt{height:220px}
+.lab-main .lab-step-body .status{font-size:13px;color:#1d4e3a;text-align:right}
+@media(max-width:1150px){.lab-main .lab-steps{flex-direction:column}.lab-main .lab-step{flex:none;width:100%}.lab-main .lab-step-head{min-height:74px;padding:12px 18px;gap:3px}}
+</style></head>
+<body class="wb-page min-h-screen text-neutral-900 antialiased flex flex-col h-screen overflow-hidden pt-[5px]">
+  <!-- Top brand bar -->
+  <div class="fixed top-0 left-0 w-full h-[5px] bg-brand-500 z-50"></div>
+
+  <!-- Navigation Bar (Shared) -->
+  <div id="navbar-placeholder"></div>
+  <script src="../../navbar.js"></script>
+
+  <!-- Content Container -->
+  <div class="flex-1 flex flex-col lg:flex-row lg:overflow-hidden">
+    <!-- ===== Left Sidebar Navigation ===== -->
+    <aside class="flex-shrink-0 w-full lg:w-64 bg-white border-b lg:border-b-0 lg:border-r border-[#DDDBD5] flex flex-col lg:h-full pt-4">
+      <!-- Nav list -->
+      
+      <nav class="course-nav" aria-label="파트별 실습 목록"><section class="course-group"><h2>Part 1. AI 핵심 기술</h2><div class="course-group-links"><a href="p1_warmup.html"><span class="nav-icon" aria-hidden="true">🔥</span><span>01. Warming-up</span></a><a href="p1_plugin.html"><span class="nav-icon" aria-hidden="true">🔗</span><span>02. Plugin</span></a><a href="p1_skills.html"><span class="nav-icon" aria-hidden="true">🧰</span><span>03. Skill</span></a><a href="p1_schedule.html"><span class="nav-icon" aria-hidden="true">🗓️</span><span>04. Schedule</span></a></div></section><section class="course-group"><h2>Part 2. 문서 자동화 - 리서치</h2><div class="course-group-links"><a href="p2_research.html"><span class="nav-icon" aria-hidden="true">🔎</span><span>01. AI 리서치</span></a><a href="p2_analysis.html"><span class="nav-icon" aria-hidden="true">🖼️</span><span>02. 방향수립</span></a><a href="p2_bonus.html"><span class="nav-icon" aria-hidden="true">🔀</span><span>Bonus</span></a></div></section><section class="course-group"><h2>Part 2. 문서 자동화 - PPT</h2><div class="course-group-links"><a href="p2_ppt.html"><span class="nav-icon" aria-hidden="true">📐</span><span>PPT 자동화</span></a></div></section><section class="course-group"><h2>Part 3. 시각화 및 영상화</h2><div class="course-group-links"><a href="p3_visualization.html"><span class="nav-icon" aria-hidden="true">📊</span><span>01. 시각화</span></a><a href="p3_video.html"><span class="nav-icon" aria-hidden="true">🎬</span><span>02. 영상화</span></a></div></section><section class="course-group"><h2>Part 4. 엑셀 업무 활용</h2><div class="course-group-links"><a href="p4_excel.html"><span class="nav-icon" aria-hidden="true">📗</span><span>엑셀 업무 활용</span></a></div></section><section class="course-group"><h2>Part 5. AI 에이전트</h2><div class="course-group-links"><a href="p5_aiagent.html" aria-current="page"><span class="nav-icon" aria-hidden="true">⚙️</span><span>AI 에이전트</span></a><a href="p5_tools.html"><span class="nav-icon" aria-hidden="true">🛠️</span><span>나만의 작은 도구 만들기</span></a></div></section><section class="course-group" aria-label="미니 프로젝트"><h2>Mini Project</h2><div class="course-group-links"><a href="mini_project.html"><span class="nav-icon" aria-hidden="true">📊</span><span>AX 추진 계획 PPT 만들기</span></a></div></section></nav>
+      <!-- Sidebar Footer (Banner) -->
+      <div class="mt-auto border-t border-[#DDDBD5] p-4 bg-white flex-shrink-0">
+        <!-- Dropup Menu Container -->
+        <div class="relative mb-2.5">
+          <button id="quick-links-btn" onclick="toggleQuickLinks(event)" class="w-full flex items-center justify-between py-2 px-3 border border-[#DDDBD5] hover:border-brand-500 bg-white hover:bg-neutral-50 text-neutral-900 rounded-xl transition-all duration-300 shadow-xs text-sm font-extrabold focus:outline-none">
+            <span class="flex items-center gap-2 text-neutral-600 hover:text-neutral-900">
+              <span>🔗</span> 주요 서비스 바로가기
+            </span>
+            <svg id="quick-links-arrow" class="w-3.5 h-3.5 text-neutral-400 transition-transform duration-200" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5"></path>
+            </svg>
+          </button>
+          <!-- Dropup menu -->
+          <div id="quick-links-menu" class="hidden absolute bottom-full left-0 w-full mb-2 bg-white border border-[#DDDBD5] rounded-xl shadow-lg z-50 overflow-hidden py-1">
+            <a href="https://chatgpt.com" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">챗GPT</a>
+            <a href="https://gemini.google.com" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">제미나이</a>
+            <a href="https://claude.ai" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">클로드</a>
+            <a href="https://sheets.google.com" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">구글 시트</a>
+            <a href="https://docs.google.com/videos/create?usp=vids_alc&authuser=0" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">구글 Vids</a>
+            <a href="https://canva.com" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">캔바</a>
+            <a href="https://aistudio.google.com" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold border-b border-[#F2F1EE]">AI Studio</a>
+            <a href="https://workspace.google.com/experiments" target="_blank" class="block px-4 py-2.5 text-xs text-neutral-700 hover:bg-brand-50 hover:text-brand-600 transition-colors font-bold">Workspace Experiments</a>
+          </div>
+        </div>
+        <script>
+          function toggleQuickLinks(e) {
+            e.stopPropagation();
+            const menu = document.getElementById('quick-links-menu');
+            const arrow = document.getElementById('quick-links-arrow');
+            const isHidden = menu.classList.contains('hidden');
+            if (isHidden) {
+              menu.classList.remove('hidden');
+              arrow.classList.add('rotate-180');
+            } else {
+              menu.classList.add('hidden');
+              arrow.classList.remove('rotate-180');
+            }
+          }
+          document.addEventListener('click', (e) => {
+            const menu = document.getElementById('quick-links-menu');
+            const btn = document.getElementById('quick-links-btn');
+            const arrow = document.getElementById('quick-links-arrow');
+            if (menu && !menu.classList.contains('hidden') && !menu.contains(e.target) && !btn.contains(e.target)) {
+              menu.classList.add('hidden');
+              arrow.classList.remove('rotate-180');
+            }
+          });
+        </script>
+
+        <a href="pdfviewer.html" class="block w-full text-center py-3 px-4 border border-[#DDDBD5] hover:border-brand-500 bg-brand-50 hover:bg-brand-100 text-brand-600 rounded-xl transition-all duration-300 shadow-xs" style="text-decoration: none;">
+          <span class="block text-xs font-bold text-neutral-400 mb-0.5 tracking-wider uppercase">Slide PDF</span>
+          <span class="block text-sm font-extrabold tracking-tight">강의 교안 뷰어</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- ===== Main Content ===== -->
+<main class="wb-content lab-main">
+<header class="workbook-page-header"><span class="workbook-part-badge">Part 5. AI 에이전트</span><div class="workbook-title-row"><h1 class="workbook-practice-title" id="agent-title">회의록 생성기와 매출 대시보드 만들기</h1><div class="skill-tabs lab-tabs wb-tabs" data-pages="minutes dashboard" role="tablist" aria-label="AI 에이전트 실습"><button type="button" role="tab" id="tab-minutes" aria-selected="true" aria-controls="practice-minutes" onclick="selectPractice('minutes')">AI 회의록 생성기</button><button type="button" role="tab" id="tab-dashboard" aria-selected="false" aria-controls="practice-dashboard" tabindex="-1" onclick="selectPractice('dashboard')">엑셀 대시보드</button></div></div><p id="agent-description">필요한 기능을 말로 설명하고, 브라우저에서 확인한 뒤 대화로 수정합니다.</p></header>
+<section class="workbook-practice-box lab-box">
+<section id="practice-minutes" role="tabpanel" aria-labelledby="tab-minutes" >
+<div class="workbook-resource-heading lab-resource-heading"><div class="resource-heading-text"><h2>회의 메모를 우리 양식의 PDF로 만들어 보세요.</h2><p>가상 자료만 사용하세요. 당일 API 파일과 비밀번호는 ChatGPT에 보내지 마세요.</p></div>
+<div class="workbook-resource-actions">
+<a class="workbook-resource-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a></div></div>
+<div class="lab-steps" id="minutes-steps"><article class="lab-step active" id="minutes-step-1">
+<button type="button" class="lab-step-head" aria-expanded="true" aria-controls="minutes-body-1" onclick="setLabStep('minutes',1)"><strong>Step 1</strong><span>생성기 만들기</span></button>
+<div class="lab-step-body" id="minutes-body-1" ><p>실습 자료 ZIP을 풀고 ChatGPT에 <b>SKILL.md, 회의메모.txt, Gemini연결.txt</b> 세 파일만 첨부하세요. 당일 API 파일은 다음 단계에서 사용합니다. Part 1에서 만든 회의록 규칙을 사용해도 됩니다.</p><label for="minutes-create" class="lab-label">웹앱 제작 요청 · 작성 기준 파일과 함께 보내세요</label><textarea class="lab-prompt" id="minutes-create" spellcheck="false">첨부한 SKILL.md를 읽고 가상 회의 메모를 정리하는 한글 웹앱 minutes.html을 만들어 다운로드할 수 있게 해 줘.
+- 회의메모.txt는 테스트 자료야. 원문을 수정하지 마.
+- 왼쪽에 메모 붙여넣기와 TXT 파일 선택, 오른쪽에 수정 가능한 회의록 미리보기를 배치해 줘.
+- 제목, 일시, 참석자, 결정 사항, 후속 작업 표(할 일·담당자·기한)를 표시해 줘. 빠진 값은 미정으로 남겨 줘.
+- 첨부한 Gemini연결.txt의 자바스크립트를 수정 없이 HTML 안에 포함해 줘. 기본 화면은 ‘AI로 정리’야. 암호화된 당일 JSON 파일 선택, 비밀번호 입력(자동 완성 끄기), 가상 메모를 Google Gemini로 전송한다는 동의 체크, 생성 버튼을 넣어 줘.
+- 전송 동의 후 사용자가 버튼을 눌렀을 때만 await generateMinutes(file,password,memo,rules)를 호출해 줘. file은 선택한 File, password는 현장 비밀번호, memo는 메모 문자열, rules는 SKILL.md에서 추출한 작성 기준 문자열이야. 반환 객체를 양식에 채우고 오류 메시지는 화면에 표시해 줘.
+- 파일과 암호는 이 브라우저에서만 처리해 줘. 비밀번호는 요청 직후 비우고 키를 표시하거나 기록하지 마. 외부 라이브러리, 영구 저장, 로그, Gemini 외 통신은 금지해. CSP로 connect-src를 https://generativelanguage.googleapis.com 으로 제한해 줘.
+- 접을 수 있는 수동 모드에서는 같은 형식의 JSON을 붙여 넣어 미리 볼 수 있게 해 줘. 메모가 바뀌면 이전 결과와 구분하고 모든 입력은 일반 텍스트로 처리해 줘.
+- PDF 저장 버튼으로 브라우저 인쇄 창을 열어 수정한 회의록만 A4로 깔끔하게 출력해 줘. 입력창과 버튼은 인쇄하지 마.
+- HTML 파일 하나로 실행되게 만들고 여는 방법도 알려 줘.</textarea><div class="workbook-copy-actions"><button type="button" class="wb-reset" data-target="minutes-create" title="프롬프트 초기화" aria-label="프롬프트 초기화"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7"/></svg></button><button type="button" class="workbook-copy-button" data-lab-copy="minutes-create">프롬프트 복사</button></div><span role="status" class="status" style="display:block"></span></div></article><article class="lab-step" id="minutes-step-2">
+<button type="button" class="lab-step-head" aria-expanded="false" aria-controls="minutes-body-2" onclick="setLabStep('minutes',2)"><strong>Step 2</strong><span>당일 API 연결</span></button>
+<div class="lab-step-body" id="minutes-body-2" hidden>
+<ol><li>실습 인덱스에서 받은 오늘 날짜의 <b>당일 API 파일</b>을 준비하세요. 압축을 풀거나 ChatGPT에 첨부하지 마세요.</li>
+<li>내려받은 <b>minutes.html</b>을 내 PC에서 열고 <b>회의메모.txt</b>를 불러오세요.</li>
+<li>웹앱에서 당일 JSON을 선택하고 강사가 별도로 알려 준 비밀번호를 입력하세요.</li>
+<li>가상 메모인지 확인한 뒤 전송에 동의하고 <b>AI로 정리</b>를 누르세요. 작성 기준과 메모가 Google Gemini로 전송됩니다.</li></ol>
+<p>파일은 한국 시간 기준 당일 실습용입니다. 다른 사람에게 공유하지 마세요.</p>
+<details><summary>파일이 없거나 연결이 안 될 때 · 수동 모드</summary><p>아래 요청을 ChatGPT에 보내고 응답 전체를 웹앱의 수동 모드에 붙여 넣으세요.</p><label for="minutes-format" class="lab-label">서버가 없을 때 · 아래 요청을 ChatGPT에 보내세요</label><textarea class="lab-prompt" id="minutes-format" spellcheck="false">아래 가상 메모를 앞서 제공한 SKILL.md에 맞춰 정리해 줘. 아래 형식의 JSON만 출력해 줘. 코드 블록은 빼고, 알 수 없는 값은 미정으로 적어 줘. 상대적인 기한은 그대로 써 줘.
+{&quot;제목&quot;:&quot;&quot;,&quot;일시&quot;:&quot;&quot;,&quot;참석자&quot;:&quot;&quot;,&quot;결정 사항&quot;:&quot;&quot;,&quot;후속 작업&quot;:[{&quot;할 일&quot;:&quot;&quot;,&quot;담당자&quot;:&quot;&quot;,&quot;기한&quot;:&quot;&quot;}]}
+
+체험 행사 준비 회의
+민지: 안내문은 제가 맡을게요.
+준호: 금요일까지 부탁해요.</textarea><div class="workbook-copy-actions"><button type="button" class="wb-reset" data-target="minutes-format" title="프롬프트 초기화" aria-label="프롬프트 초기화"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7"/></svg></button><button type="button" class="workbook-copy-button" data-lab-copy="minutes-format">프롬프트 복사</button></div><span role="status" class="status" style="display:block"></span></details></div></article><article class="lab-step" id="minutes-step-3">
+<button type="button" class="lab-step-head" aria-expanded="false" aria-controls="minutes-body-3" onclick="setLabStep('minutes',3)"><strong>Step 3</strong><span>검토와 PDF 저장</span></button>
+<div class="lab-step-body" id="minutes-body-3" hidden><p>미리보기와 원문을 비교하세요.</p><ul><li>할 일은 <b>안내문 작성</b>, 담당자는 <b>민지</b>, 기한은 <b>금요일</b>인가요?</li><li>준호의 발언을 삭제하고 비밀번호를 다시 입력해 정리하세요. 수동 모드에서는 요청문에서도 해당 줄을 지우고 새 응답을 붙여 넣으세요.</li><li>기한이 <b>미정</b>으로 바뀌었나요? 제목을 수정한 뒤 인쇄 창에서 PDF로 저장하고 수정 사항을 확인하세요.</li><li>실습을 마치면 앱을 닫고 다운로드한 당일 API 파일을 삭제하세요.</li></ul>
+<details><summary>다른 업무에 적용하기</summary><p>문서와 기준으로 누락을 찾는 검토기, 같은 양식의 엑셀 취합기, 익명 의견을 주제별로 묶는 분석기를 만들어 보세요.</p></details></div></article></div></section><section id="practice-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden>
+<div class="workbook-resource-heading lab-resource-heading"><div class="resource-heading-text"><h2>엑셀 파일을 바꾸면 갱신되는 대시보드를 만들어 보세요.</h2><p>상·하반기 가상 매출 파일 2개 제공 · 금액 단위는 원입니다.</p></div>
+<div class="workbook-resource-actions">
+<a class="workbook-resource-button" href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a></div></div>
+<div class="lab-steps" id="dashboard-steps"><article class="lab-step active" id="dashboard-step-1">
+<button type="button" class="lab-step-head" aria-expanded="true" aria-controls="dashboard-body-1" onclick="setLabStep('dashboard',1)"><strong>Step 1</strong><span>웹앱 만들기</span></button>
+<div class="lab-step-body" id="dashboard-body-1" ><p>압축을 풀고 <b>상반기_매출현황.xlsx</b>만 ChatGPT의 새 대화에 첨부하세요. 하반기 파일은 교체 테스트에 사용합니다.</p><label for="sales-create" class="lab-label">대시보드 제작 요청 · 상반기 예제 파일과 함께 보내세요</label><textarea class="lab-prompt" id="sales-create" spellcheck="false">첨부한 상반기 가상 매출 파일을 참고해 로컬에서 실행할 dashboard.html 한 파일을 만들어 다운로드할 수 있게 해 줘.
+- 실행할 때 사용자가 .xlsx 파일을 직접 선택하게 해 줘. 원본은 수정하지 말고 파일명과 기간을 표시해 줘.
+- 첫 시트의 날짜, 부서, 상품명, 목표 매출, 실제 매출 열을 확인해 줘. 한 행은 날짜·부서·상품별 실적이고 금액은 원 단위야. 누락된 열, 빈값, 잘못된 날짜와 금액은 위치와 함께 안내해 줘.
+- 전체 또는 선택한 기간·부서에 대해 총매출, 목표 합계, 달성률을 보여 줘. 달성률은 실제 매출 합계 ÷ 목표 매출 합계 × 100이야. 목표 합계가 0이면 계산 불가로 표시해 줘.
+- 월별 매출은 꺾은선, 부서별 매출은 막대, 상세 내역은 표로 보여 줘. 필터를 바꾸면 모두 함께 갱신해 줘.
+- 파일 교체 시 기존 데이터와 필터를 초기화하고 새 파일만 집계해 줘. 오류 시 이전 수치가 남지 않게 해 줘.
+- 엑셀 읽기와 차트에 필요한 코드도 HTML에 포함해 인터넷 없이 작동하게 해 줘. 외부 요청, 원격 폰트, CDN, 파일 전송, 영구 저장 없이 브라우저 메모리에서만 처리해 줘. 예시 수치를 고정하지 마.
+- 실행 방법과 검증한 항목을 알려 줘. 직접 테스트하지 못한 항목은 구분해 줘.</textarea><div class="workbook-copy-actions"><button type="button" class="wb-reset" data-target="sales-create" title="프롬프트 초기화" aria-label="프롬프트 초기화"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7"/></svg></button><button type="button" class="workbook-copy-button" data-lab-copy="sales-create">프롬프트 복사</button></div><span role="status" class="status" style="display:block"></span></div></article><article class="lab-step" id="dashboard-step-2">
+<button type="button" class="lab-step-head" aria-expanded="false" aria-controls="dashboard-body-2" onclick="setLabStep('dashboard',2)"><strong>Step 2</strong><span>내 PC에서 실행</span></button>
+<div class="lab-step-body" id="dashboard-body-2" hidden><ol><li><b>dashboard.html</b>을 내려받고 인터넷 연결을 끊은 상태에서 브라우저로 여세요.</li><li>웹앱의 파일 선택 버튼으로 상반기 파일을 엽니다. 총매출과 목표는 각각 <b>6억 원</b>, 달성률은 <b>100%</b>입니다.</li><li>1월과 A팀을 선택하세요. 매출 <b>3,000만 원</b>, 목표 <b>4,000만 원</b>, 달성률 <b>75%</b>인지 확인하세요. 차트와 표에도 같은 조건이 적용돼야 합니다.</li></ol><p>실제 자료는 사내 기준과 외부 전송 여부를 검토한 뒤에만 사용하세요. 실습에는 가상 파일만 사용합니다.</p></div></article><article class="lab-step" id="dashboard-step-3">
+<button type="button" class="lab-step-head" aria-expanded="false" aria-controls="dashboard-body-3" onclick="setLabStep('dashboard',3)"><strong>Step 3</strong><span>파일 교체와 검증</span></button>
+<div class="lab-step-body" id="dashboard-body-3" hidden><p>같은 웹앱에서 <b>하반기_매출현황.xlsx</b>를 선택하세요. ChatGPT에 다시 첨부할 필요가 없습니다.</p><ul><li>기간이 7~12월로 바뀌고 부서가 전체로 돌아왔나요?</li><li>목표 <b>6억 원</b>, 매출 <b>7억 2,000만 원</b>, 달성률 <b>120%</b>인가요?</li><li>원본 합계와 대조하세요. 13억 2,000만 원이라면 이전 자료가 남아 있습니다.</li></ul><label for="sales-fix" class="lab-label">결과가 다를 때 · 대괄호를 바꿔 같은 대화에 보내세요</label><textarea class="lab-prompt" id="sales-fix" spellcheck="false">기존 dashboard.html을 수정해 줘.
+[선택한 파일과 필터]에서 [기대한 값]이 나와야 하는데 [실제 화면의 값]으로 표시돼.
+파일 교체 시 이전 데이터를 지웠는지, 기간과 부서 조건을 모든 차트와 표에 적용했는지, 합계 기준으로 달성률을 계산했는지 확인해 줘. 예시 숫자를 직접 넣지 말고 계산 로직을 고쳐 줘. 오프라인 실행을 유지하고 수정한 파일과 재검증 방법을 알려 줘.</textarea><div class="workbook-copy-actions"><button type="button" class="wb-reset" data-target="sales-fix" title="프롬프트 초기화" aria-label="프롬프트 초기화"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.6 7.4M3 4v7h7"/></svg></button><button type="button" class="workbook-copy-button" data-lab-copy="sales-fix">프롬프트 복사</button></div><span role="status" class="status" style="display:block"></span></div></article></div></section><p class="lab-copy-status" id="lab-copy-status" role="status" aria-live="polite"></p>
+</section></main>
+</div>
+<script>
+if(localStorage.getItem('workbook_logged_in')!=='true')location.href='../../index.html?redirect=bizpro/pro_2612/p5_aiagent.html';
+function selectPractice(name){if(!['minutes','dashboard'].includes(name))return;for(const key of ['minutes','dashboard']){document.getElementById('practice-'+key).hidden=key!==name;const tab=document.getElementById('tab-'+key);tab.setAttribute('aria-selected',String(key===name));tab.tabIndex=key===name?0:-1;}document.getElementById('agent-description').textContent=name==='minutes'?'회의록 작성 규칙을 웹앱에 적용하고, 결과를 검토해 PDF로 저장합니다.':'내 PC에서 엑셀 파일을 읽고 기간과 부서별 실적을 확인합니다.';document.getElementById('lab-copy-status').textContent='';}
+function setLabStep(group,n){const cards=document.querySelectorAll('#'+group+'-steps > .lab-step');if(!Number.isInteger(n)||n<1||n>cards.length)return;cards.forEach((card,i)=>{card.classList.toggle('active',i+1===n);card.querySelector('.lab-step-head').setAttribute('aria-expanded',String(i+1===n));document.getElementById(group+'-body-'+(i+1)).hidden=i+1!==n;});}
+document.querySelectorAll('[data-lab-copy]').forEach(button=>button.addEventListener('click',async()=>{const box=document.getElementById(button.dataset.labCopy);let ok=false;try{await navigator.clipboard.writeText(box.value);ok=true;}catch{box.focus();box.select();try{ok=document.execCommand('copy');}catch{}}button.parentElement.nextElementSibling.textContent=ok?'프롬프트를 복사했습니다. ChatGPT에 붙여 넣으세요.':'텍스트를 선택해 직접 복사해 주세요.';}));
+
+selectPractice(new URLSearchParams(location.search).get('practice')==='dashboard'?'dashboard':'minutes');
+</script><script src="workbook-tabs.js"></script><script src="workbook-prompts.js"></script></body></html>
