@@ -116,3 +116,10 @@ body.wb-page{margin:0;display:flex;flex-direction:column;height:100vh;box-sizing
  .wb-page main.wb-content .workbook-title-row .wb-tabs>button{padding:8px 12px!important}
  .wb-page .wb-content .wb-reset-feedback{width:100%;text-align:right}
 }
+
+/* Course home link */
+.course-nav a.course-home{display:flex;align-items:center;justify-content:flex-start;gap:10px;flex-shrink:0;padding:15px 14px;margin:0 0 2px;background:#2A6B52;color:#fff;border:1px solid #2A6B52;border-radius:10px;font-size:18px;font-weight:800;line-height:1.35;text-decoration:none;white-space:nowrap}
+.course-nav a.course-home:hover{background:#1D4E3A;color:#fff;border-color:#1D4E3A}
+.course-nav .course-home-icon{font-size:25px;line-height:1;font-weight:800}
+.course-nav a.course-home:focus-visible{outline:2px solid #1D4E3A;outline-offset:2px}
+@media(max-width:1023px){.course-nav a.course-home{align-self:flex-start;padding:12px 14px;font-size:16px;min-width:135px}}

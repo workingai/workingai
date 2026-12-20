@@ -712,8 +712,8 @@
         let targetUrl = pendingRedirectUrl;
         const classIdInput = document.getElementById('input-pwd').value.trim();
         const codeInput = document.getElementById('input-login-code').value.trim();
-        if (classIdInput && codeInput && /(?:^|\/)bizpro\/pro_2612\/(?:index(?:\.html)?|ws01_index\.html)(?=[?#]|$)/.test(targetUrl)) {
-          targetUrl = targetUrl.replace(/(bizpro\/pro_2612\/)(?:index(?:\.html)?|ws01_index\.html)(?=[?#]|$)/, '$1p1_warmup.html');
+        if (/(?:^|\/)bizpro\/pro_2612\/(?:index(?:\.html)?|ws01_index\.html)(?=[?#]|$)/.test(targetUrl)) {
+          targetUrl = targetUrl.replace(/(bizpro\/pro_2612\/)(?:index(?:\.html)?|ws01_index\.html)(?=[?#]|$)/, '$1index.html');
         } else if (classIdInput && codeInput && targetUrl.includes('ws01_index.html')) {
           targetUrl = targetUrl.replace('ws01_index.html', '01_wamingup.html');
         }
