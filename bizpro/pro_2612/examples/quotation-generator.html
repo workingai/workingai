@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; connect-src 'none';">
+<title>견적서 생성기</title>
+<style>
+:root{--bg:#f4f6f5;--ink:#182c26;--muted:#66776e;--line:#dce6df;--green:#197653;--pale:#e9f3ec}*{box-sizing:border-box}body{margin:0;font-family:"맑은 고딕","Malgun Gothic",system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:14px}button,input,select{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8ac1a2;outline-offset:2px}main{max-width:1330px;margin:auto;padding:30px 30px 44px}.page-header{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:24px}.eyebrow{font-size:13px;font-weight:700;color:var(--green);margin:0 0 7px}h1{font-size:31px;letter-spacing:-1.1px;margin:0 0 7px}.subtitle{margin:0;color:var(--muted);line-height:1.6}.primary{background:var(--green);color:white;border:1px solid var(--green);padding:11px 18px;border-radius:8px;font-weight:700;white-space:nowrap}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:white;border:1px solid #cddbd1;border-radius:8px;color:var(--green);font-weight:700;padding:9px 13px}.layout{display:grid;grid-template-columns:minmax(350px,1fr) minmax(440px,1.25fr);align-items:start;gap:20px}.card{background:white;border:1px solid var(--line);border-radius:14px;padding:23px}.card h2{font-size:20px;letter-spacing:-.5px;margin:0 0 17px}.fields{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin-bottom:24px}.field{display:flex;flex-direction:column;gap:7px;min-width:0}.field label,.label{font-size:13px;font-weight:700;color:var(--muted)}input,select{width:100%;border:1px solid #cddbd1;background:#fff;border-radius:7px;padding:10px;color:var(--ink);min-width:0}input[aria-invalid=true]{border-color:#b34632}.itemshead{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.itemshead h3{font-size:16px;margin:0}.item-labels,.item-row{display:grid;grid-template-columns:minmax(110px,1.45fr) minmax(60px,.5fr) minmax(78px,.85fr) 30px;gap:8px;align-items:center}.item-labels{padding:0 0 7px;color:var(--muted);font-size:12px}.item-row{padding:10px 0;border-top:1px solid var(--line)}.unit-price{text-align:right;font-size:13px;font-weight:600;white-space:nowrap}.remove{background:#fff;border:1px solid #dce6df;border-radius:6px;width:30px;height:32px;color:#8c4b43;font-size:19px;line-height:1}.add{width:100%;margin-top:10px;border-style:dashed}.error{color:#a04331;font-size:13px;min-height:17px;margin:8px 0 0}.totals{background:#f3f7f4;border-radius:10px;margin-top:15px;padding:15px 16px}.totals div{display:flex;justify-content:space-between;gap:10px;margin:8px 0}.totals .grand{font-size:20px;font-weight:800;color:var(--green);border-top:1px solid #cadbd0;padding-top:12px;margin-top:12px}.instructions{color:var(--muted);line-height:1.6;font-size:12px;margin:16px 0 0}.preview-wrap{background:#edf1ef;border:1px solid var(--line);border-radius:14px;padding:17px}.preview-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:1px 2px 12px}.preview-head h2{font-size:16px;margin:0}.preview-head p{font-size:12px;color:var(--muted);margin:0}.paper{background:#fff;padding:36px 32px 33px;min-height:590px;box-shadow:0 3px 12px #182c2610;color:#1c3026}.paper h2{font-size:32px;text-align:center;letter-spacing:8px;margin:0 0 30px;color:#184f38}.paper-info{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:stretch;margin:0 0 26px;border-top:1px solid #c5d2ca}.paper-info dt,.paper-info dd{margin:0;min-height:35px;padding:10px;border-bottom:1px solid #c5d2ca;overflow-wrap:anywhere}.paper-info dt{background:#e5f0e8;color:#184f38;font-weight:bold;text-align:center}.quote-table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:13px}.quote-table th{background:#e5f0e8;color:#184f38;padding:12px 6px;font-weight:700;border-bottom:1px solid #a6c1ae;white-space:nowrap}.quote-table td{padding:12px 6px;border-bottom:1px solid #d6e0d9;vertical-align:middle;overflow-wrap:anywhere}.quote-table th:nth-child(1){width:9%}.quote-table th:nth-child(2){width:32%;text-align:left}.quote-table th:nth-child(3){width:11%}.quote-table th:nth-child(4),.quote-table th:nth-child(5){width:24%;text-align:right}.quote-table td:nth-child(1),.quote-table td:nth-child(3){text-align:center}.quote-table td:nth-child(4),.quote-table td:nth-child(5){text-align:right}.quote-totals{width:100%;border-collapse:collapse;margin-top:25px;font-size:14px}.quote-totals th,.quote-totals td{border-bottom:1px solid #d6e0d9;padding:10px;text-align:right}.quote-totals th{font-weight:600}.quote-totals td{width:40%;font-weight:700;white-space:nowrap}.quote-totals tr:last-child{background:#e5f0e8;color:#184f38;font-size:16px}.paper-note{color:var(--muted);font-size:12px;line-height:1.5;margin:22px 0 0}
+@media(max-width:1000px){main{padding:23px 15px}.layout{grid-template-columns:1fr}.paper{max-width:680px;margin:auto}.preview-wrap{padding:12px}.page-header{align-items:start;flex-direction:column}.fields{grid-template-columns:1fr 1fr}}@media(max-width:450px){.card{padding:15px}.fields{grid-template-columns:1fr}.paper{padding:24px 12px}.quote-table{font-size:11px}.item-labels,.item-row{gap:4px;grid-template-columns:1.35fr .6fr .8fr 27px}.item-row select{padding:9px 3px}.unit-price{font-size:11px}.preview-head{flex-wrap:wrap}}
+@page{size:A4 portrait;margin:15mm}@media print{html,body{background:#fff}main{max-width:none;margin:0;padding:0}.page-header,.entry,.preview-head{display:none!important}.layout{display:block}.preview-wrap{border:0;padding:0;background:none}.paper{padding:0;border:0;box-shadow:none;max-width:none;min-height:0;font-size:11pt;print-color-adjust:exact;-webkit-print-color-adjust:exact}.quote-table{table-layout:fixed}.quote-table thead{display:table-header-group}.quote-table tr,.quote-totals,.paper-info{break-inside:avoid}.paper h2{margin-top:12mm}.paper-note{margin-bottom:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="page-header"><div><p class="eyebrow">로컬 업무 도구</p><h1>견적서 생성기</h1><p class="subtitle">제품과 수량을 선택하면 견적 금액과 문서가 자동으로 완성됩니다.</p></div><button class="primary" id="print" type="button">PDF 저장 / 인쇄</button></header>
+<div class="layout">
+<section class="card entry">
+<h2>견적 정보 입력</h2>
+<div class="fields"><div class="field"><label for="customer">고객사명</label><input id="customer" value="한빛컴퍼니" maxlength="100" placeholder="고객사명을 입력하세요"></div><div class="field"><label for="date">견적일</label><input type="date" id="date"></div></div>
+<div class="itemshead"><h3>견적 품목</h3><button class="secondary" id="reset" type="button">입력 초기화</button></div>
+<div class="item-labels"><span>제품명</span><span>수량</span><span style="text-align:right">단가(원)</span><span></span></div>
+<div id="items"></div>
+<button class="secondary add" type="button" id="add">＋ 제품 추가</button>
+<p class="error" id="error" role="status"></p>
+<div class="totals" aria-live="polite"><div><span>공급가액</span><b id="subtotal">0원</b></div><div><span>부가세 (10%)</span><b id="vat">0원</b></div><div class="grand"><span>총 견적금액</span><span id="total">0원</span></div></div>
+<p class="instructions">제품 단가는 실습용 제품 단가표에 고정되어 있습니다. 고객사 정보와 견적 입력은 브라우저에서만 처리됩니다.</p>
+</section>
+<section class="preview-wrap" aria-label="견적서 실시간 미리보기">
+<div class="preview-head"><h2>견적서 미리보기</h2><p>A4 문서 · 출력 화면</p></div>
+<article class="paper">
+<h2>견 적 서</h2>
+<dl class="paper-info"><dt>고객사</dt><dd id="docCustomer">-</dd><dt>견적일</dt><dd id="docDate">-</dd><dt>공급자</dt><dd>멀캠오피스 (가상 기업)</dd></dl>
+<table class="quote-table"><thead><tr><th>No.</th><th>제품명</th><th>수량</th><th>단가(원)</th><th>금액(원)</th></tr></thead><tbody id="docItems"></tbody></table>
+<table class="quote-totals"><tbody><tr><th>공급가액</th><td id="docSubtotal">0</td></tr><tr><th>부가세 (10%)</th><td id="docVat">0</td></tr><tr><th>총 견적금액</th><td id="docTotal">0</td></tr></tbody></table>
+<p class="paper-note">※ 단가는 부가세 별도이며, 금액 단위는 원입니다.</p>
+</article>
+</section>
+</div>
+</main>
+<script>
+'use strict';
+const PRODUCTS=[['무선 마우스',25000],['무선 키보드',45000],['모니터 받침대',30000],['USB 허브',35000],['노트북 거치대',40000]];
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('ko-KR'),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+let nextId=1;
+function addRow(product=0,quantity=1){
+ const id=nextId++,row=document.createElement('div');row.className='item-row';
+ const select=document.createElement('select');select.setAttribute('aria-label','제품명 '+id);PRODUCTS.forEach((p,i)=>select.add(new Option(p[0],i)));select.value=String(product);
+ const input=document.createElement('input');input.type='number';input.min='1';input.max='999999';input.step='1';input.value=String(quantity);input.setAttribute('aria-label','수량 '+id);
+ const unit=document.createElement('span');unit.className='unit-price';const remove=document.createElement('button');remove.type='button';remove.className='remove';remove.textContent='×';remove.setAttribute('aria-label','품목 삭제 '+id);
+ row.append(select,input,unit,remove);$('items').append(row);
+ select.addEventListener('change',render);input.addEventListener('input',render);remove.addEventListener('click',()=>{row.remove();render()});render();
+}
+function cell(tr,txt){const td=document.createElement('td');td.textContent=txt;tr.append(td)}
+function render(){
+ const rows=[...$('items').children], valid=[];let invalid=0;
+ for(const row of rows){const select=row.querySelector('select'),input=row.querySelector('input'),p=PRODUCTS[Number(select.value)],q=Number(input.value),good=Number.isSafeInteger(q)&&q>=1&&q<=999999;
+ row.querySelector('.unit-price').textContent=fmt(p[1]);input.setAttribute('aria-invalid',String(!good));if(good)valid.push({name:p[0],price:p[1],quantity:q,amount:p[1]*q});else invalid++}
+ const subtotal=valid.reduce((s,r)=>s+r.amount,0),vat=Math.round(subtotal*.1),total=subtotal+vat;
+ $('subtotal').textContent=fmt(subtotal)+'원';$('vat').textContent=fmt(vat)+'원';$('total').textContent=fmt(total)+'원';
+ $('docSubtotal').textContent=fmt(subtotal);$('docVat').textContent=fmt(vat);$('docTotal').textContent=fmt(total);
+ $('docCustomer').textContent=$('customer').value.trim()||'-';$('docDate').textContent=$('date').value||'-';
+ $('docItems').replaceChildren();valid.forEach((r,i)=>{const tr=document.createElement('tr');[i+1,r.name,fmt(r.quantity),fmt(r.price),fmt(r.amount)].forEach(v=>cell(tr,v));$('docItems').append(tr)});
+ for(let i=valid.length;i<5;i++){const tr=document.createElement('tr');[i+1,'','','',''].forEach(v=>cell(tr,v));$('docItems').append(tr)}
+ $('error').textContent=invalid?'수량은 1~999,999 사이의 정수로 입력하세요.':!rows.length?'제품을 한 개 이상 추가하세요.':'';
+ $('print').disabled=Boolean(invalid||!rows.length||!$('customer').value.trim()||!$('date').value);
+}
+$('date').value=today();$('customer').addEventListener('input',render);$('date').addEventListener('input',render);$('add').addEventListener('click',()=>addRow());$('reset').addEventListener('click',()=>{$('customer').value='';$('date').value=today();$('items').replaceChildren();addRow()});$('print').addEventListener('click',()=>{if(!$('print').disabled)window.print()});
+addRow(0,2);addRow(1,3);
+</script>
+</body>
+</html>
