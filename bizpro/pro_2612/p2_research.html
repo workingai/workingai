@@ -298,16 +298,22 @@ function update(){
  const keywords=saved.slice(0,count).map(v=>v.trim());
  const filled=keywords.every(Boolean);
  const list=keywords.map(v=>'['+(v||'   ')+']').join(', ');
- const order=sort.value==='date'?'최신순':'관련도순';
- preview.textContent='네이버 검색 API를 활용해서 뉴스를 수집하고 엑셀로 저장하고 싶어.\n\n'+
- '아래 API 주소를 사용해 줘.\nhttps://naverapihub.apigw.ntruss.com/search/v1/news?query=\n\n'+
- 'Client ID와 Client Secret은 실습자료의 Part2/01_AI 리서치 폴더에 있는 naver-api.txt 인증 파일을 참고해 줘. 인증값은 대화나 결과 파일에 표시하지 마.\n\n'+
- '[검색 조건]\n- 검색 키워드: '+list+'\n- 검색어당 뉴스: '+newsCount.value+'건\n- 정렬 방식: '+order+'\n\n'+
- '[결과물]\n검색 키워드, 기사 제목, 발행일, 원문 링크를 한 행에 한 기사씩 정리해 줘. 원문 링크는 클릭할 수 있게 하고, 작업 폴더에 네이버_뉴스.xlsx로 저장해 줘.\n\n'+
- '인증 파일이 없거나 API 호출이 실패하면 작업을 중단하고 원인을 알려 줘.';
+ const order=sort.value==='date'?'최신순(sort=date)':'관련도순(sort=sim)';
+ const apiInstructions='Part2/01_AI 리서치 폴더에 있는 naver-api.txt 인증 정보 파일을 읽고 아래 방식으로 API를 호출해 줘.\n\n'+
+ '[API 주소]\nhttps://naverapihub.apigw.ntruss.com/search/v1/news\n\n'+
+ '[인증 방식]\n- X-NCP-APIGW-API-KEY-ID: Client ID\n- X-NCP-APIGW-API-KEY: Client Secret\n\n'+
+ '기존 X-Naver-Client-Id 및 X-Naver-Client-Secret 인증 헤더는 사용하지 마. 인증 정보는 대화나 결과물에 표시하지 마.\n\n';
+ preview.textContent='네이버 검색 API를 활용해 뉴스를 수집하고 엑셀 파일로 저장하고 싶어.\n\n'+
+ apiInstructions+
+ '[검색 조건]\n- 검색 키워드: '+list+'\n- 수집 개수: 키워드당 '+newsCount.value+'건\n- 정렬 기준: '+order+'\n- 요청 방식: GET\n- 검색어 인코딩: UTF-8\n\n'+
+ '먼저 뉴스 1개를 호출해 인증이 정상적으로 작동하는지 확인한 후 전체 뉴스를 수집해 줘. 인증 파일이 없거나 API 호출이 실패하면 원인을 알려 줘.\n\n'+
+ '[엑셀 구성]\n검색 키워드, 기사 제목, 기사 요약, 발행일, 원문 링크\n\n'+
+ '중복 기사를 제외하고 HTML 태그를 제거해 줘. 뉴스 한 건을 한 행에 정리하고, 원문 링크는 클릭할 수 있도록 만들어 줘.\n\n'+
+ '완성된 파일은 인증 파일과 같은 폴더에 뉴스_검색결과.xlsx로 저장해 줘.';
  copy.disabled=!filled;
  status.textContent=filled?'':'선택한 개수만큼 검색 키워드를 입력하세요.';
  summaryPreview.textContent='매일 오전 8시(한국 시간)에 다음 작업을 실행하도록 예약해 줘.\n\n'+
+ apiInstructions+
  '네이버 검색 API를 활용해 '+list+' 관련 최신 뉴스를 찾아 줘. 검색어당 최대 '+newsCount.value+'건을 최신순으로 확인하고, 최근 24시간 이내의 기사 중 중복을 제외해 주요 뉴스 5건 이내를 선정해 줘.\n\n'+
  '각 뉴스의 제목, 핵심 내용 한 줄, 발행일, 원문 링크를 정리하고 마지막에 전체 동향을 세 줄로 요약해 줘.\n\n'+
  '예약 환경에서 API와 인증 파일에 접근할 수 있는지 먼저 확인하고, 접근 불가 시 알려 줘.';
