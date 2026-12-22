@@ -9,6 +9,11 @@ function doGet(e) {
   e = e || { parameter: {} };
   const action = e.parameter.action;
 
+  // New employee entry page uses this to ensure the new endpoint is deployed.
+  if (action === 'employeeAuthVersion') {
+    return createJsonResponse({ success: true, employeeAuthVersion: 1 });
+  }
+
   // 1-A. migration 리다이렉트 룰 조회 분기 (?action=getRedirects)
   if (action === 'getRedirects') {
     return getRedirectRules();
@@ -20,7 +25,15 @@ function doGet(e) {
   }
 
   // 1-C. 일반 로그인 코드 조회 (Access 시트 대조: ?code=...)
-  const code = e.parameter.code;
+  const code = String(e.parameter.code || '').trim();
+  const employeeLogin = action === 'employeeLogin';
+  const classId = String(e.parameter.classId || '').trim();
+  if (employeeLogin && !classId) {
+    return createJsonResponse({ success: false, message: '클래스 ID를 입력해 주세요.' });
+  }
+  if (employeeLogin && isMarketingClass(classId)) {
+    return createJsonResponse({ success: false, message: '마케터 AI 과정은 별도의 로그인 페이지를 이용해 주세요.' });
+  }
   if (!code) {
     return createJsonResponse({ success: false, message: "접속코드가 누락되었습니다." });
   }
@@ -40,6 +53,11 @@ function doGet(e) {
       const dbCode = String(data[i][2] || '').trim(); 
       if (dbCode === code) {
         const courseCode = String(data[i][1] || '').trim();      // B열: 기수코드 (인덱스 1)
+        if (employeeLogin && (!courseCode || courseCode.toLowerCase() !== classId.toLowerCase())) continue;
+        const registrationDate = normalizeEmployeeDate(data[i][0], ss.getSpreadsheetTimeZone());
+        if (employeeLogin && !registrationDate) {
+          return createJsonResponse({ success: false, message: '가입일을 확인할 수 없습니다. 관리자에게 문의해 주세요.' });
+        }
         let fileAddress = String(data[i][4] || '').trim();     // E열: 개인파일주소 (인덱스 4)
         let naverClientId = String(data[i][5] || '').trim();   // F열: Naver Client ID (인덱스 5)
         let naverClientSecret = String(data[i][6] || '').trim(); // G열: Naver Client Secret (인덱스 6)
@@ -73,6 +91,8 @@ function doGet(e) {
         return createJsonResponse({
           success: true,
           courseCode: courseCode,
+          registrationDate: registrationDate,
+          employeeAuthVersion: employeeLogin ? 1 : undefined,
           fileAddress: fileAddress,
           naverClientId: naverClientId,
           naverClientSecret: naverClientSecret,
@@ -81,11 +101,29 @@ function doGet(e) {
       }
     }
 
-    return createJsonResponse({ success: false, message: "유효하지 않은 개인접속코드입니다." });
+    return createJsonResponse({ success: false, message: employeeLogin ? '클래스 ID 또는 개인접속코드가 일치하지 않습니다.' : '유효하지 않은 개인접속코드입니다.' });
 
   } catch (err) {
     return createJsonResponse({ success: false, message: "서버 오류: " + err.message });
   }
+}
+
+// Access A열의 실제 가입일을 YYYY-MM-DD로 정규화한다.
+function normalizeEmployeeDate(value, timeZone) {
+  if (value instanceof Date && !isNaN(value.getTime())) {
+    return Utilities.formatDate(value, timeZone || 'Asia/Seoul', 'yyyy-MM-dd');
+  }
+  const raw = String(value || '').trim();
+  const match = raw.match(/^(\d{4})[-.\/\s]+(\d{1,2})[-.\/\s]+(\d{1,2})(?:\D|$)/) || raw.match(/^(\d{4})(\d{2})(\d{2})$/);
+  if (!match) return '';
+  const y = Number(match[1]), m = Number(match[2]), d = Number(match[3]);
+  const check = new Date(Date.UTC(y, m - 1, d));
+  if (check.getUTCFullYear() !== y || check.getUTCMonth() !== m - 1 || check.getUTCDate() !== d) return '';
+  return String(y).padStart(4, '0') + '-' + String(m).padStart(2, '0') + '-' + String(d).padStart(2, '0');
+}
+
+function isMarketingClass(classId) {
+  return /^(?:mkt|marketing)(?:[-_\d]|$)/i.test(String(classId || '').trim());
 }
 
 // 2. doPost: POST 요청 처리 (신규 접속코드 자동 등록 - Access 시트 기준)
@@ -97,10 +135,21 @@ function doPost(e) {
 
     const postData = JSON.parse(e.postData.contents);
     const code = String(postData.code || '').trim();
-    const todayStr = String(postData.todayStr || '').trim(); // yyyymmdd 형식
+    if (postData.action === 'employeeLogin') {
+      return doGet({ parameter: { action: 'employeeLogin', code: code, classId: postData.classId } });
+    }
+    const employeeRegistration = postData.action === 'employeeRegister';
+    const requestedClassId = String(postData.classId || '').trim();
+    const todayStr = employeeRegistration ? Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyyMMdd') : String(postData.todayStr || '').trim(); // yyyymmdd 형식
 
     if (!code) {
       return createJsonResponse({ success: false, message: "코드가 누락되었습니다." });
+    }
+    if (employeeRegistration && (!requestedClassId || ['workingai', 'jhchoi', 'mkt1008'].includes(code.toLowerCase()))) {
+      return createJsonResponse({ success: false, message: '클래스 ID와 사용 가능한 개인접속코드를 입력해 주세요.' });
+    }
+    if (employeeRegistration && isMarketingClass(requestedClassId)) {
+      return createJsonResponse({ success: false, message: '마케터 AI 과정은 별도의 로그인 페이지를 이용해 주세요.' });
     }
 
     const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -126,7 +175,12 @@ function doPost(e) {
     // classcode 시트에서 날짜 매칭 과정 코드 조회
     let baseCourseCode = "M2_" + todayStr;
     const classcodeSheet = ss.getSheetByName('classcode');
-    if (classcodeSheet) {
+    if (employeeRegistration) {
+      const rows = classcodeSheet ? classcodeSheet.getDataRange().getDisplayValues().slice(1) : [];
+      const match = rows.find(row => String(row[1] || '').trim().toLowerCase() === requestedClassId.toLowerCase());
+      if (!match) return createJsonResponse({ success: false, message: '등록된 클래스 ID가 아닙니다.' });
+      baseCourseCode = String(match[1]).trim();
+    } else if (classcodeSheet) {
       const ccData = classcodeSheet.getDataRange().getDisplayValues();
       const targetDateStr = todayStr; // "YYYYMMDD"
       
@@ -198,6 +252,8 @@ function doPost(e) {
     return createJsonResponse({
       success: true,
       courseCode: baseCourseCode,
+      registrationDate: todayFormatted,
+      employeeAuthVersion: employeeRegistration ? 1 : undefined,
       fileAddress: baseFileAddress,
       naverClientId: baseNaverClientId,
       naverClientSecret: baseNaverClientSecret,

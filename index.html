@@ -672,13 +672,19 @@
       const destination = new URL(pendingRedirectUrl, location.href);
       if (destination.origin === location.origin) {
         const route = destination.pathname;
+        const employeeRoute = /^\/(?:workshop01|gptwork|bizpro\/pro_2612)(?:\/|$)/.test(route);
+        const adminEntry = new URLSearchParams(location.search).get('admin') === '1';
+        if (redirectUrl && employeeRoute && !adminEntry) {
+          location.href = '/bizpro.html';
+          return;
+        }
         const key = route.startsWith('/ssg/day2/') ? 'ssg_authenticated_261021' : route.startsWith('/ssg/') ? 'ssg_authenticated_261015' : null;
         if (key && localStorage.getItem(key) === 'true') { location.href = destination.href; return; }
         const code = localStorage.getItem('workbook_access_code');
         const course = route.startsWith('/bizpro/pro_2612/') ? 'pro_2612' : route.split('/')[1];
         const loggedIn = localStorage.getItem('workbook_logged_in') === 'true';
         const personalLogin = loggedIn && code && !['workingai', 'mkt1008'].includes(code.toLowerCase());
-        if (['gptwork', 'workshop01', 'pro_2612'].includes(course) && loggedIn &&
+        if ((!adminEntry || (code || '').toLowerCase() === 'jhchoi') && ['gptwork', 'workshop01', 'pro_2612'].includes(course) && loggedIn &&
             (localStorage.getItem('workbook_course_login_' + course) === 'true' || personalLogin)) {
           localStorage.setItem('workbook_course_login_' + course, 'true');
           location.href = destination.href;
@@ -764,6 +770,7 @@
 
       // Case 1: 비밀번호 로그인 탭인 경우
       if (currentLoginTab === 'password') {
+        if (new URLSearchParams(location.search).get('admin') === '1') { showModalError('관리자 접속은 개인접속코드 탭을 사용해 주세요.'); return; }
         const onlyPwd = document.getElementById('input-only-password').value.trim().toLowerCase();
         if (pendingRedirectUrl.includes('ssg/')) {
           const isDay2 = pendingRedirectUrl.includes('ssg/day2/');
@@ -801,6 +808,11 @@
       const pwdInput = document.getElementById('input-pwd');
       const classIdInput = (pwdInput.dataset.realValue || pwdInput.value).trim();
       const codeInput = document.getElementById('input-login-code').value.trim();
+
+      if (new URLSearchParams(location.search).get('admin') === '1' && codeInput.toLowerCase() !== 'jhchoi') {
+        showModalError('관리자 전용 접속입니다. 수강생은 직장인 AI 로그인 페이지를 이용해 주세요.');
+        return;
+      }
 
       if (!codeInput) {
         showModalError("개인접속코드를 입력해 주세요.");
@@ -842,6 +854,11 @@
         return;
       }
 
+      if (/^\/(?:workshop01|gptwork|bizpro\/pro_2612)(?:\/|$)/.test(new URL(pendingRedirectUrl, location.href).pathname)) {
+        location.href = '/bizpro.html';
+        return;
+      }
+
       if (!GAS_API_URL || GAS_API_URL.includes("YOUR_DEPLOYED_GAS_URL")) {
         console.warn("GAS_API_URL이 설정되지 않아 로컬 테스트용 코드로 진행합니다.");
         saveLoginCode(codeInput);
@@ -876,6 +893,10 @@
     }
 
     async function handleRegister() {
+      if (/^\/(?:workshop01|gptwork|bizpro\/pro_2612)(?:\/|$)/.test(new URL(pendingRedirectUrl || 'workshop01/ws01_index.html', location.href).pathname)) {
+        location.href = '/bizpro.html';
+        return;
+      }
       if (pendingRedirectUrl.includes('workshop02/')) {
         showModalError('마케터 AI는 비밀번호 탭에서 수업 비밀번호를 입력해 주세요.');
         return;

@@ -1,5 +1,17 @@
 # Google Apps Script & Spreadsheet 연동 정책 정의서 (v1.0)
 
+## 직장인 AI 전용 로그인 변경 (2026-12-22)
+
+- 진입 페이지: `bizpro.html` (팝업이 아닌 페이지 내 로그인·신규 가입).
+- 검증: Access 시트 B열 기수코드(클래스 ID)와 C열 개인접속코드가 같은 행에서 모두 일치해야 한다. 클래스 ID는 대소문자를 구분하지 않고, 개인접속코드는 기존과 같이 대소문자를 구분한다.
+- 연결 기준: Access A열 실제 등록일. `2026-10-01` 이전은 `workshop01/01_wamingup.html`, `2026-10-01`~`2026-12-20`은 `gptwork/01_wamingup.html`, `2026-12-21`부터는 `bizpro/pro_2612/index.html`.
+- 신규 가입: `classcode` 시트 B열에 등록된 클래스 ID를 사용하여 Access에 등록하며 등록일은 서버의 한국 시간으로 기록한다.
+- 전용 API: `GET ?action=employeeAuthVersion`으로 버전 확인 후 `POST {action: "employeeLogin", classId, code}` 또는 `POST {action: "employeeRegister", classId, code}`. 성공 응답은 기존 항목 및 `registrationDate`(YYYY-MM-DD), `employeeAuthVersion: 1`을 반환한다.
+- 기존 일반 로그인 및 마케팅 과정(워크숍02)은 유지한다. 가입일 미확인·인증 오류는 자동 이동하지 않는다.
+- 배포 순서: `google_apps_script.js` 변경 내용을 기존 GAS 프로젝트에 적용하고 기존 웹 앱 배포를 새 버전으로 갱신한 뒤, GitHub Desktop에서 `bizpro.html`, `bizpro-login.js` 등 관련 파일을 Commit/Push한다. 구버전 GAS가 신규 POST 요청을 잘못 등록 처리하지 않도록 클라이언트에서 버전 응답을 먼저 확인한다.
+
+---
+
 본 문서는 WORKING AI 워크북 프로젝트와 Google Apps Script(GAS) 및 구글 스프레드시트 간의 연동 규격과 정책을 정의합니다. 향후 유지보수 및 코드 수정 시 본 규격을 반드시 준수해야 합니다.
 
 ---
