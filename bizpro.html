@@ -9,7 +9,12 @@
   <style>
     *{box-sizing:border-box}
     body{margin:0;min-height:100vh;display:flex;flex-direction:column;background:#f3f2ef;color:#172722;font-family:Pretendard,"Malgun Gothic",sans-serif}
-    header{background:#fff;border-top:5px solid #286c54;border-bottom:1px solid #deded7;padding:20px max(24px,5%);display:flex;align-items:center;justify-content:space-between;gap:16px}
+    header{background:rgba(255,255,255,.95);border-top:5px solid #2A6B52;border-bottom:1px solid rgba(229,227,223,.8);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+    .header-inner{width:100%;max-width:1200px;margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand-logo{display:flex;align-items:center;transition:opacity .15s}
+    .brand-logo:hover{opacity:.9}
+    .brand-logo img{display:block;height:48px;width:auto;object-fit:contain;user-select:none}
+    @media(min-width:768px){.brand-logo img{height:54px}}
     header a{color:#286c54;text-decoration:none;font-weight:800;letter-spacing:.04em}
     header .home{font-size:14px;letter-spacing:0;font-weight:600;color:#606d67}
     main{flex:1;display:flex;align-items:center;justify-content:center;padding:56px 24px}
@@ -40,7 +45,7 @@
   </style>
 </head>
 <body>
-  <header><a href="/index.html">WORKING AI</a><a class="home" href="/index.html">홈으로</a></header>
+  <header><div class="header-inner"><a class="brand-logo" href="/index.html" aria-label="Working AI 홈"><img src="images/logo-workingai-v7.png" alt="Working AI"></a><a class="home" href="/index.html">홈으로</a></div></header>
   <main>
     <div class="container">
       <div class="heading">
@@ -63,11 +68,12 @@
       </section>
       <div class="footer-links">
         <a href="/index.html?login=course&admin=1&redirect=bizpro%2Fpro_2612%2Findex.html">관리자 접속</a>
-        <a href="/workingai_v1/index.html">2026년 6월 이전 비밀번호 수강생</a>
+        <a href="/workingai_v1/index.html" data-legacy-entry>2026년 6월 이전 비밀번호 수강생</a>
       </div>
     </div>
   </main>
   <footer>© 2026 Working AI. All rights reserved.</footer>
   <script src="/bizpro-login.js"></script>
+  <script src="legacy-workbook-access.js"></script>
 </body>
 </html>

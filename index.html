@@ -794,6 +794,7 @@
         }
         localStorage.setItem('workbook_logged_in', 'true');
         localStorage.setItem('workbook_access_code', 'workingai');
+        sessionStorage.setItem('workingai_legacy_password_verified', 'true');
         window.location.href = "/workingai_v1/index.html";
         return;
       }
