@@ -51,6 +51,7 @@
         }
     :root{--line:#dce5dd;--muted:#5c7064}
 .course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}.course-card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.course-art{width:100%;aspect-ratio:16/9;background-image:url("google-course-art.svg");background-repeat:no-repeat;background-size:200% 200%}.gemini-art{background-color:#f7e1ca;background-position:0% 0%}.content-art{background-color:#e8dcf3;background-position:100% 0%}.workspace-art{background-color:#ddeafa;background-position:0% 100%}.agent-art{background-color:#deefe3;background-position:100% 100%}.course-body{padding:13px 16px 16px;flex:1}.course-body .part{font-size:11px;font-weight:750;letter-spacing:.07em;margin:0 0 4px}.gemini .part{color:#b75b26}.content-ai .part{color:#8050b4}.workspace .part{color:#3269b0}.agent .part{color:#188455}.course-body h2{margin:0 0 5px;font-size:19px;font-weight:750;line-height:1.35;letter-spacing:-.035em;word-break:keep-all}.course-body p:not(.part){margin:0;font-size:13px;font-weight:400;color:var(--muted);word-break:keep-all;line-height:1.55}@media(max-width:560px){.course-grid{grid-template-columns:1fr;gap:14px}.course-body{padding:13px 15px 15px}.course-body h2{font-size:18px}.course-body p:not(.part){font-size:13px}}.course-card{color:inherit;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}.course-card:hover{transform:translateY(-3px);border-color:#2A6B52;box-shadow:0 8px 22px #173b2e14}.course-card:focus-visible{outline:3px solid #2A6B52;outline-offset:4px}#workbook-content{max-width:900px;width:100%;margin:0 auto 40px;padding:0 24px}.course-grid{width:100%}@media(max-width:650px){#workbook-content{padding:0 18px;margin-bottom:40px}}
+.course-card{position:relative}.course-body{padding-right:36px}.course-trigger{position:absolute;inset:0;z-index:1;cursor:pointer;border:0;background:transparent;border-radius:12px;text-align:left}.course-trigger:after{content:"›";position:absolute;right:15px;bottom:22px;color:#607d6e;font-size:23px;line-height:1;transition:transform .16s}.course-card.is-open .course-trigger:after{transform:rotate(90deg)}.course-trigger:focus-visible{outline:3px solid #2A6B52;outline-offset:-3px}.course-menu{position:absolute;z-index:2;top:0;left:0;right:0;aspect-ratio:16/9;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:6px;padding:10px clamp(12px,6%,28px);background:rgba(20,39,31,.80);backdrop-filter:blur(3px)}.course-menu[hidden]{display:none}.lesson-button{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:6px 12px;min-height:31px;border-radius:6px;background:#fff;color:#173b2e;font-size:13px;font-weight:650;line-height:1.3;transition:background .15s,color .15s;word-break:keep-all}.lesson-button span{font-size:18px;line-height:1}.lesson-button:hover,.lesson-button:focus-visible{background:#1d9e75;color:#fff;outline:2px solid white;outline-offset:1px}@media(max-width:360px){.course-menu{gap:4px;padding:6px 12px}.lesson-button{min-height:26px;padding:4px 9px;font-size:12px}}@media(prefers-reduced-motion:reduce){.course-card,.course-trigger:after,.lesson-button{transition:none}}
 </style>
 </head>
 
@@ -70,16 +71,16 @@
             일잘러의 무기가 되는 <span class="text-brand-500">Google AI</span> 활용법
         </h1>
         <p class="text-neutral-500 text-sm max-w-2xl mx-auto leading-relaxed">
-            업무 효율성을 극대화하고 크리에이티브를 확장하는 실무 맞춤형 AI 도구 세트입니다.<br>원하는 실습 카드를 선택하여 바로 시작해 보세요.
+            업무 효율성을 극대화하고 크리에이티브를 확장하는 실무 맞춤형 AI 도구 세트입니다.<br>카드에 마우스를 올리거나 터치하여 원하는 실습을 선택하세요.
         </p>
     </header>
 
     <main id="workbook-content" class="flex-1">
 <div class="course-grid">
-<a class="course-card gemini" href="p101_gemini2x.html"><div class="course-art gemini-art" role="img" aria-label="AI 대화 및 프롬프트"></div><div class="course-body"><p class="part">PART 1</p><h2>Gemini 200% 활용하기</h2><p>핵심 기능 · 프롬프트 · 딥리서치 · 노트북</p></div></a>
-<a class="course-card content-ai" href="p201_nanobanana.html"><div class="course-art content-art" role="img" aria-label="이미지, 영상, 음악 콘텐츠"></div><div class="course-body"><p class="part">PART 2</p><h2>AI로 콘텐츠 만들기</h2><p>이미지 · 영상 · 음악 제작</p></div></a>
-<a class="course-card workspace" href="p301_googledocs.html"><div class="course-art workspace-art" role="img" aria-label="메일, 문서 및 스프레드시트"></div><div class="course-body"><p class="part">PART 3</p><h2>Workspace + AI</h2><p>Gmail · Docs · Sheets 자동화</p></div></a>
-<a class="course-card agent" href="p401_gems.html"><div class="course-art agent-art" role="img" aria-label="AI 에이전트와 연결된 업무 흐름"></div><div class="course-body"><p class="part">PART 4</p><h2>Agentic AI</h2><p>나만의 AI 에이전트 제작</p></div></a>
+<article class="course-card gemini"><div class="course-art gemini-art" role="img" aria-label="AI 대화 및 프롬프트"></div><div class="course-body"><p class="part">PART 1</p><h2>Gemini 200% 활용하기</h2><p>핵심 기능 · 프롬프트 · 딥리서치 · 노트북</p></div><button type="button" class="course-trigger" aria-expanded="false" aria-controls="part-menu-1" aria-label="Part 1 실습 선택"></button><nav class="course-menu" id="part-menu-1" aria-label="Part 1 세부 실습" hidden><a class="lesson-button" href="p101_gemini2x.html">200% 활용<span aria-hidden="true">›</span></a><a class="lesson-button" href="p102_prompt.html">프롬프트<span aria-hidden="true">›</span></a><a class="lesson-button" href="p103_notebook.html">제미나이 노트북<span aria-hidden="true">›</span></a></nav></article>
+<article class="course-card content-ai"><div class="course-art content-art" role="img" aria-label="이미지, 영상, 음악 콘텐츠"></div><div class="course-body"><p class="part">PART 2</p><h2>AI로 콘텐츠 만들기</h2><p>이미지 · 영상 · 음악 제작</p></div><button type="button" class="course-trigger" aria-expanded="false" aria-controls="part-menu-2" aria-label="Part 2 실습 선택"></button><nav class="course-menu" id="part-menu-2" aria-label="Part 2 세부 실습" hidden><a class="lesson-button" href="p201_nanobanana.html">이미지 생성 (나노바나나)<span aria-hidden="true">›</span></a><a class="lesson-button" href="p202_flow.html">AI 영상 만들기 (Flow)<span aria-hidden="true">›</span></a></nav></article>
+<article class="course-card workspace"><div class="course-art workspace-art" role="img" aria-label="메일, 문서 및 스프레드시트"></div><div class="course-body"><p class="part">PART 3</p><h2>Workspace + AI</h2><p>Gmail · Docs · Sheets 자동화</p></div><button type="button" class="course-trigger" aria-expanded="false" aria-controls="part-menu-3" aria-label="Part 3 실습 선택"></button><nav class="course-menu" id="part-menu-3" aria-label="Part 3 세부 실습" hidden><a class="lesson-button" href="p301_googledocs.html">보고서 작성 (Docs/Slides)<span aria-hidden="true">›</span></a><a class="lesson-button" href="p302_sheets.html">AI 함수 활용 (Sheets)<span aria-hidden="true">›</span></a></nav></article>
+<article class="course-card agent"><div class="course-art agent-art" role="img" aria-label="AI 에이전트와 연결된 업무 흐름"></div><div class="course-body"><p class="part">PART 4</p><h2>Agentic AI</h2><p>나만의 AI 에이전트 제작</p></div><button type="button" class="course-trigger" aria-expanded="false" aria-controls="part-menu-4" aria-label="Part 4 실습 선택"></button><nav class="course-menu" id="part-menu-4" aria-label="Part 4 세부 실습" hidden><a class="lesson-button" href="p401_gems.html">챗봇 만들기 (Gems)<span aria-hidden="true">›</span></a><a class="lesson-button" href="p402_stitch.html">웹페이지 생성 (Stitch)<span aria-hidden="true">›</span></a><a class="lesson-button" href="p403_aiagent.html">AI Agent 시작하기<span aria-hidden="true">›</span></a><a class="lesson-button" href="p404_project2.html">에이전트 제작 배포<span aria-hidden="true">›</span></a></nav></article>
 </div>
 </main>
 
@@ -90,6 +91,32 @@
                 class="hover:text-brand-500 underline transition-colors">workingai.kr</a>
         </div>
     </footer>
+<script>
+(function(){
+ const cards=Array.from(document.querySelectorAll('.course-card'));
+ function setOpen(card,open){
+   card.classList.toggle('is-open',open);
+   card.querySelector('.course-trigger').setAttribute('aria-expanded',String(open));
+   card.querySelector('.course-menu').hidden=!open;
+ }
+ function openOnly(card){cards.forEach(c=>{if(c!==card)setOpen(c,false)});setOpen(card,true);}
+ cards.forEach(card=>{
+   const trigger=card.querySelector('.course-trigger');
+   let pointerType='';
+   card.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')openOnly(card)});
+   card.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse'&&!card.querySelector('.course-menu').contains(document.activeElement))setOpen(card,false)});
+   trigger.addEventListener('pointerdown',e=>{pointerType=e.pointerType});
+   trigger.addEventListener('click',e=>{
+     const open=card.classList.contains('is-open');
+     if(e.detail===0||pointerType!=='mouse'){if(open)setOpen(card,false);else openOnly(card)}
+     else openOnly(card);
+   });
+   card.addEventListener('focusout',e=>{if(!card.contains(e.relatedTarget)&&!card.matches(':hover'))setOpen(card,false)});
+   card.addEventListener('keydown',e=>{if(e.key==='Escape'){setOpen(card,false);trigger.focus();e.preventDefault()}});
+ });
+ document.addEventListener('pointerdown',e=>{cards.forEach(card=>{if(!card.contains(e.target))setOpen(card,false)})});
+})();
+</script>
 </body>
 
 </html>
