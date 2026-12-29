@@ -508,23 +508,23 @@
 
       <!-- Login Tabs -->
       <div class="flex border-b border-neutral-200 mb-5">
-        <button onclick="setLoginTab('code')" id="tab-btn-code" class="flex-1 pb-3 text-sm font-bold text-brand-500 border-b-2 border-brand-500 focus:outline-none transition-all">접속코드</button>
+        <button onclick="setLoginTab('code')" id="tab-btn-code" class="flex-1 pb-3 text-sm font-bold text-brand-500 border-b-2 border-brand-500 focus:outline-none transition-all">개인 ID</button>
         <button onclick="setLoginTab('password')" id="tab-btn-password" class="flex-1 pb-3 text-sm font-bold text-neutral-400 focus:outline-none transition-all">비밀번호</button>
       </div>
 
       <!-- Main Login Form -->
       <div id="modal-login-form" class="flex flex-col gap-4">
-        <!-- 1. 클래스 ID 입력 (상단, 접속코드 탭 전용) -->
-        <div id="class-id-container">
-          <label class="text-xs font-bold text-neutral-600 mb-1.5 block">클래스 ID 입력</label>
-          <input type="text" id="input-pwd" placeholder="클래스 ID를 입력하세요"
+        <!-- 1. 개인 ID 입력 (상단, 접속코드 탭 전용) -->
+        <div id="personal-code-container" class="transition-all duration-300">
+          <label class="text-xs font-bold text-neutral-600 mb-1.5 block">개인 ID</label>
+          <input type="text" id="input-login-code" placeholder="설정한 한글, 영문 등 ID를 입력하세요"
             class="w-full h-11 border border-neutral-200 rounded-xl px-4 text-sm font-bold text-center focus:border-brand-500 focus:outline-none">
         </div>
 
-        <!-- 2. 개인접속코드 입력 (하단, 접속코드 탭 전용) -->
-        <div id="personal-code-container" class="transition-all duration-300">
-          <label class="text-xs font-bold text-neutral-600 mb-1.5 block">개인접속코드 입력</label>
-          <input type="text" id="input-login-code" placeholder="본인의 코드를 입력하세요 (영문/한글)"
+        <!-- 2. 클래스코드 입력 (하단, 접속코드 탭 전용) -->
+        <div id="class-id-container">
+          <label class="text-xs font-bold text-neutral-600 mb-1.5 block">클래스코드</label>
+          <input type="text" id="input-pwd" placeholder="강의에서 제공한 코드를 입력하세요"
             class="w-full h-11 border border-neutral-200 rounded-xl px-4 text-sm font-bold text-center focus:border-brand-500 focus:outline-none">
         </div>
 
@@ -573,7 +573,7 @@
       <div id="modal-success-screen" class="flex flex-col items-center text-center gap-4 py-4 hidden">
         <div class="w-16 h-16 rounded-full bg-brand-50 text-brand-500 text-3xl flex items-center justify-center">🎉
         </div>
-        <h4 class="text-xl font-bold text-neutral-900">개인접속코드 생성 완료!</h4>
+        <h4 class="text-xl font-bold text-neutral-900">개인 ID 생성 완료!</h4>
         <p class="text-xs text-neutral-500 leading-relaxed">
           같은 PC에서는 별도 로그인 없이 사용 가능합니다.
         </p>
@@ -771,7 +771,7 @@
 
       // Case 1: 비밀번호 로그인 탭인 경우
       if (currentLoginTab === 'password') {
-        if (new URLSearchParams(location.search).get('admin') === '1') { showModalError('관리자 접속은 개인접속코드 탭을 사용해 주세요.'); return; }
+        if (new URLSearchParams(location.search).get('admin') === '1') { showModalError('관리자 접속은 개인 ID 탭을 사용해 주세요.'); return; }
         const onlyPwd = document.getElementById('input-only-password').value.trim().toLowerCase();
         if (pendingRedirectUrl.includes('ssg/')) {
           const isDay2 = pendingRedirectUrl.includes('ssg/day2/');
@@ -817,7 +817,7 @@
       }
 
       if (!codeInput) {
-        showModalError("개인접속코드를 입력해 주세요.");
+        showModalError("개인 ID를 입력해 주세요.");
         return;
       }
 
@@ -838,7 +838,7 @@
             adminPwdContainer.classList.remove('hidden');
             classIdContainer.classList.add('hidden');
             adminPwdInput.focus();
-            showModalError("이 ID는 Admin입니다. 클래스 ID 대신 비밀번호를 입력하세요.");
+            showModalError("이 ID는 Admin입니다. 클래스코드 대신 비밀번호를 입력하세요.");
             return;
           } else {
             const adminPwd = adminPwdInput.value.trim();
@@ -884,7 +884,7 @@
           localStorage.setItem('gemini_api_key', result.geminiApiKey || '');
           closeEntranceModal();
         } else {
-          showModalError(result.message || "유효하지 않은 개인접속코드입니다.");
+          showModalError(result.message || "유효하지 않은 개인 ID입니다.");
         }
       } catch (err) {
         showModalError("네트워크 오류가 발생했습니다. 구글 앱스 스크립트 배포 상태와 CORS 구성을 확인해 주세요.");
@@ -927,12 +927,12 @@
       }
 
       if (!classIdInput) {
-        showModalError("클래스 ID를 입력해 주세요.");
+        showModalError("클래스코드를 입력해 주세요.");
         return;
       }
 
       if (!codeInput) {
-        showModalError("개인접속코드를 입력해 주세요.");
+        showModalError("개인 ID를 입력해 주세요.");
         return;
       }
 

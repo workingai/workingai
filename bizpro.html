@@ -51,7 +51,7 @@
       <div class="heading">
         <div class="eyebrow">WORKING AI WORKBOOK</div>
         <h1>직장인 AI 수강생 로그인</h1>
-        <p class="intro">클래스 ID와 개인접속코드로 로그인하세요.<br>수강하신 과정의 워크북으로 자동 연결됩니다.</p>
+        <p class="intro">개인 ID와 클래스코드로 로그인하세요.<br>수강하신 과정의 워크북으로 자동 연결됩니다.</p>
       </div>
       <section class="login-card" aria-label="수강생 로그인 및 가입">
         <div class="tabs" role="tablist" aria-label="로그인 또는 신규 가입">
@@ -59,9 +59,9 @@
           <button type="button" class="tab" id="register-tab" role="tab" aria-controls="auth-panel" aria-selected="false">신규 가입</button>
         </div>
         <form id="auth-panel" role="tabpanel" aria-labelledby="login-tab">
-          <p class="help" id="form-help">강의에서 제공된 클래스 ID와 가입 시 등록한 개인접속코드를 입력하세요.</p>
-          <div class="field"><label for="class-id">클래스 ID</label><input name="classId" id="class-id" placeholder="클래스 ID 입력" autocomplete="off" required></div>
-          <div class="field"><label for="personal-code">개인접속코드</label><input name="code" id="personal-code" type="password" placeholder="개인접속코드 입력" autocomplete="current-password" required></div>
+          <p class="help" id="form-help">가입 시 등록한 개인 ID와 강의에서 제공한 클래스코드를 입력하세요.</p>
+          <div class="field"><label for="personal-code">개인 ID</label><input name="code" id="personal-code" type="password" placeholder="설정한 한글, 영문 등 ID를 입력하세요" autocomplete="current-password" required></div>
+          <div class="field"><label for="class-id">클래스코드</label><input name="classId" id="class-id" placeholder="강의에서 제공한 코드를 입력하세요" autocomplete="off" required></div>
           <button class="primary" id="submit-btn" type="submit">로그인하기</button>
           <p class="status" id="status" role="status" aria-live="polite"></p>
         </form>

@@ -16,8 +16,8 @@
     registerTab.setAttribute('aria-selected', String(registering));
     form.setAttribute('aria-labelledby', registering ? 'register-tab' : 'login-tab');
     el('form-help').textContent = registering
-      ? '강의에서 제공된 클래스 ID와 앞으로 사용할 개인접속코드를 입력하세요.'
-      : '강의에서 제공된 클래스 ID와 가입 시 등록한 개인접속코드를 입력하세요.';
+      ? '앞으로 사용할 개인 ID와 강의에서 제공한 클래스코드를 입력하세요.'
+      : '가입 시 등록한 개인 ID와 강의에서 제공한 클래스코드를 입력하세요.';
     el('personal-code').type = registering ? 'text' : 'password';
     el('personal-code').autocomplete = registering ? 'new-password' : 'current-password';
     submit.textContent = registering ? '가입하기' : '로그인하기';
@@ -64,9 +64,9 @@
     });
     if (!response.ok) throw new Error('인증 서버에 연결하지 못했습니다. 다시 시도해 주세요.');
     const result = await response.json();
-    if (!result.success) throw new Error(result.message || '클래스 ID 또는 개인접속코드가 일치하지 않습니다.');
+    if (!result.success) throw new Error(result.message || '개인 ID 또는 클래스코드가 일치하지 않습니다.');
     if (result.employeeAuthVersion !== 1 || typeof result.courseCode !== 'string' || result.courseCode.trim().toLowerCase() !== classId.toLowerCase()) {
-      throw new Error('클래스 ID 또는 인증 정보를 확인할 수 없습니다. 관리자에게 문의해 주세요.');
+      throw new Error('클래스코드 또는 인증 정보를 확인할 수 없습니다. 관리자에게 문의해 주세요.');
     }
     const course = selectCourse(result.registrationDate);
     if (!course) throw new Error('가입일을 확인할 수 없습니다. 관리자에게 문의해 주세요.');
@@ -81,7 +81,7 @@
     if (busy) return;
     const classId = el('class-id').value.trim();
     const code = el('personal-code').value.trim();
-    if (!classId || !code) { status.textContent = '클래스 ID와 개인접속코드를 모두 입력해 주세요.'; return; }
+    if (!classId || !code) { status.textContent = '개인 ID와 클래스코드를 모두 입력해 주세요.'; return; }
     if (['workingai','jhchoi','mkt1008'].includes(code.toLowerCase())) {
       status.textContent = '관리자 또는 비밀번호 접속은 아래 별도 링크를 이용해 주세요.';
       return;
