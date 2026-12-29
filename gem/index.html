@@ -46,11 +46,11 @@
     </script>
     <style>
         body {
-            font-family: 'Pretendard', -apple-system, sans-serif;
+            font-family: 'Pretendard', 'Malgun Gothic', -apple-system, BlinkMacSystemFont, sans-serif;
             background-color: #F2F1EE;
         }
     :root{--line:#dce5dd;--muted:#5c7064}
-.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.course-card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.course-art{width:100%;aspect-ratio:16/9;background-image:url("google-course-art.svg");background-repeat:no-repeat;background-size:200% 200%}.gemini-art{background-color:#f7e1ca;background-position:0% 0%}.content-art{background-color:#e8dcf3;background-position:100% 0%}.workspace-art{background-color:#ddeafa;background-position:0% 100%}.agent-art{background-color:#deefe3;background-position:100% 100%}.course-body{padding:18px 22px 22px;flex:1}.course-body .part{font-size:12px;font-weight:800;letter-spacing:.06em;margin:0 0 5px}.gemini .part{color:#b75b26}.content-ai .part{color:#8050b4}.workspace .part{color:#3269b0}.agent .part{color:#188455}.course-body h2{margin:0 0 5px;font-size:23px;line-height:1.35;letter-spacing:-.04em;word-break:keep-all}.course-body p:not(.part){margin:0;font-size:15px;color:var(--muted);word-break:keep-all;line-height:1.55}@media(max-width:650px){.course-grid{grid-template-columns:1fr;gap:15px}.course-body{padding:15px 18px 18px}.course-body h2{font-size:20px}.course-body p:not(.part){font-size:14px}.course-intro{font-size:15px;margin-bottom:22px}}.course-card{color:inherit;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}.course-card:hover{transform:translateY(-3px);border-color:#2A6B52;box-shadow:0 8px 22px #173b2e14}.course-card:focus-visible{outline:3px solid #2A6B52;outline-offset:4px}#workbook-content{max-width:1120px;width:100%;margin:0 auto 64px;padding:0 24px}.course-grid{width:100%}@media(max-width:650px){#workbook-content{padding:0 18px;margin-bottom:40px}}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;align-content:start}.course-card{background:white;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}.course-art{width:100%;aspect-ratio:16/9;background-image:url("google-course-art.svg");background-repeat:no-repeat;background-size:200% 200%}.gemini-art{background-color:#f7e1ca;background-position:0% 0%}.content-art{background-color:#e8dcf3;background-position:100% 0%}.workspace-art{background-color:#ddeafa;background-position:0% 100%}.agent-art{background-color:#deefe3;background-position:100% 100%}.course-body{padding:13px 16px 16px;flex:1}.course-body .part{font-size:11px;font-weight:750;letter-spacing:.07em;margin:0 0 4px}.gemini .part{color:#b75b26}.content-ai .part{color:#8050b4}.workspace .part{color:#3269b0}.agent .part{color:#188455}.course-body h2{margin:0 0 5px;font-size:19px;font-weight:750;line-height:1.35;letter-spacing:-.035em;word-break:keep-all}.course-body p:not(.part){margin:0;font-size:13px;font-weight:400;color:var(--muted);word-break:keep-all;line-height:1.55}@media(max-width:560px){.course-grid{grid-template-columns:1fr;gap:14px}.course-body{padding:13px 15px 15px}.course-body h2{font-size:18px}.course-body p:not(.part){font-size:13px}}.course-card{color:inherit;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}.course-card:hover{transform:translateY(-3px);border-color:#2A6B52;box-shadow:0 8px 22px #173b2e14}.course-card:focus-visible{outline:3px solid #2A6B52;outline-offset:4px}#workbook-content{max-width:900px;width:100%;margin:0 auto 40px;padding:0 24px}.course-grid{width:100%}@media(max-width:650px){#workbook-content{padding:0 18px;margin-bottom:40px}}
 </style>
 </head>
 
@@ -59,17 +59,17 @@
     <div class="fixed top-0 left-0 w-full h-[5px] bg-brand-500 z-50"></div>
 
     <!-- Header -->
-    <header class="w-full max-w-7xl mx-auto pt-16 pb-6 px-6 text-center relative">
-        <div class="mb-4 inline-flex items-center gap-2">
+    <header class="w-full max-w-7xl mx-auto pt-11 pb-5 px-6 text-center relative">
+        <div class="mb-3 inline-flex items-center gap-2">
             <span
                 class="bg-brand-100 text-brand-600 text-xs font-extrabold px-3 py-1 rounded-full uppercase tracking-wider">WORKING
                 AI</span>
             <span class="bg-neutral-200 text-neutral-600 text-xs font-bold px-3 py-1 rounded-full">실습 인덱스</span>
         </div>
-        <h1 class="text-3xl md:text-5xl font-black tracking-tight leading-tight text-neutral-900 mb-4">
+        <h1 class="text-2xl md:text-4xl font-bold tracking-tight leading-tight text-neutral-900 mb-3">
             일잘러의 무기가 되는 <span class="text-brand-500">Google AI</span> 활용법
         </h1>
-        <p class="text-neutral-500 text-sm md:text-base max-w-2xl mx-auto leading-relaxed">
+        <p class="text-neutral-500 text-sm max-w-2xl mx-auto leading-relaxed">
             업무 효율성을 극대화하고 크리에이티브를 확장하는 실무 맞춤형 AI 도구 세트입니다.<br>원하는 실습 카드를 선택하여 바로 시작해 보세요.
         </p>
     </header>
