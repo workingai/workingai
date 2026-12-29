@@ -49,7 +49,9 @@
             font-family: 'Pretendard', -apple-system, sans-serif;
             background-color: #F2F1EE;
         }
-    </style>
+    :root{--line:#dce5dd;--muted:#5c7064}
+.course-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.course-card{background:white;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}.course-art{width:100%;aspect-ratio:16/9;background-image:url("google-course-art.svg");background-repeat:no-repeat;background-size:200% 200%}.gemini-art{background-color:#f7e1ca;background-position:0% 0%}.content-art{background-color:#e8dcf3;background-position:100% 0%}.workspace-art{background-color:#ddeafa;background-position:0% 100%}.agent-art{background-color:#deefe3;background-position:100% 100%}.course-body{padding:18px 22px 22px;flex:1}.course-body .part{font-size:12px;font-weight:800;letter-spacing:.06em;margin:0 0 5px}.gemini .part{color:#b75b26}.content-ai .part{color:#8050b4}.workspace .part{color:#3269b0}.agent .part{color:#188455}.course-body h2{margin:0 0 5px;font-size:23px;line-height:1.35;letter-spacing:-.04em;word-break:keep-all}.course-body p:not(.part){margin:0;font-size:15px;color:var(--muted);word-break:keep-all;line-height:1.55}@media(max-width:650px){.course-grid{grid-template-columns:1fr;gap:15px}.course-body{padding:15px 18px 18px}.course-body h2{font-size:20px}.course-body p:not(.part){font-size:14px}.course-intro{font-size:15px;margin-bottom:22px}}.course-card{color:inherit;text-decoration:none;transition:transform .18s,border-color .18s,box-shadow .18s}.course-card:hover{transform:translateY(-3px);border-color:#2A6B52;box-shadow:0 8px 22px #173b2e14}.course-card:focus-visible{outline:3px solid #2A6B52;outline-offset:4px}#workbook-content{max-width:1120px;width:100%;margin:0 auto 64px;padding:0 24px}.course-grid{width:100%}@media(max-width:650px){#workbook-content{padding:0 18px;margin-bottom:40px}}
+</style>
 </head>
 
 <body class="min-h-screen text-neutral-900 antialiased flex flex-col justify-between">
@@ -72,202 +74,14 @@
         </p>
     </header>
 
-    <!-- Main Content Layout (10 Hub Cards Grid: 5 Top / 5 Bottom) -->
-    <main id="workbook-content" class="w-full max-w-[1600px] mx-auto px-4 md:px-8 mb-16 flex-1 flex">
-        <div class="w-full grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-5 gap-5">
-            
-            <!-- 1. Gemini 200% 활용 -->
-            <a href="p101_gemini2x.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-orange-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🔥</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 1</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        Gemini 200% 활용</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        간단한 한글 포함 이미지 제작부터 모델별 핵심 강점 활용까지 실무 생산성을 2배 높입니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 2. 프롬프트 작성법 -->
-            <a href="p102_prompt.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🧩</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 1</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        프롬프트 작성법</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        목표, 역할, 제한, 출력 형식 조건을 조립하여 완벽하고 구체적인 명령어를 조합해 줍니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 3. 제미나이 노트북 -->
-            <a href="p103_notebook.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-teal-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📓</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 1</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        제미나이 노트북</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        다양한 소스 분석을 바탕으로 맞춤형 기획 요약문 및 동영상 오버뷰 대본 등을 설계합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 4. 이미지 생성 -->
-            <a href="p201_nanobanana.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-amber-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🍌</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 2</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        이미지 생성</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        기업 홍보 및 채용 목적에 맞는 맞춤형 가상 모델 컨셉 이미지를 AI 프롬프트로 생성합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 5. AI 영상 만들기 -->
-            <a href="p202_flow.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-purple-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🎬</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 2</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        AI 영상 만들기</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        정지된 이미지를 생동감 넘치는 비디오로 변환하고 쇼호스트 대본을 완성합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 6. 보고서 작성 (Docs/Slide) -->
-            <a href="p301_googledocs.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-blue-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📄</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 3</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        보고서 작성 (Docs/Slide)</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        신제품 출시 마케팅 계획서와 발표용 슬라이드 구성안을 빠르게 작성합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 7. AI 함수 활용 (Sheets) -->
-            <a href="p302_sheets.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-emerald-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">📊</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 3</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        AI 함수 활용 (Sheets)</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        구글 시트 AI 함수 프롬프트와 Apps Script를 통한 네이버 뉴스 자동 수집기를 실습합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 8. 챗봇 만들기 (Gems) -->
-            <a href="p401_gems.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-indigo-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">💎</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 4</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        챗봇 만들기 (Gems)</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        운세 상담가 등 맞춤형 페르소나와 작동 지침을 설계하여 나만의 Gems 챗봇을 만듭니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 9. 웹페이지 생성 (Stitch) -->
-            <a href="p402_stitch.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-rose-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🧵</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 4</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        웹페이지 생성 (Stitch)</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        Google Stitch를 활용하여 스타트업 소개를 위한 세련된 원페이지 웹 UI를 제작합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-            <!-- 10. AI Agent 시작하기 -->
-            <a href="p403_aiagent.html"
-                class="group flex flex-col justify-between border border-[#DDDBD5] rounded-2xl p-5 bg-white hover:border-brand-500 hover:shadow-lg transition-all duration-300 transform hover:-translate-y-1">
-                <div>
-                    <div class="flex items-center justify-between mb-3">
-                        <div class="w-10 h-10 rounded-xl bg-violet-50 flex items-center justify-center text-xl group-hover:scale-110 transition-transform">🤖</div>
-                        <span class="text-[10.5px] font-extrabold px-2 py-0.5 rounded-full bg-neutral-100 text-neutral-500 uppercase tracking-wider">Part 4</span>
-                    </div>
-                    <h3 class="text-base font-extrabold text-neutral-900 group-hover:text-brand-500 transition-colors mb-2">
-                        AI Agent 시작하기</h3>
-                    <p class="text-xs text-neutral-500 leading-relaxed">
-                        Antigravity를 활용하여 회의록 자동화 서비스 웹앱을 개발하고 Vercel에 배포합니다.
-                    </p>
-                </div>
-                <div class="mt-4 pt-3 border-t border-[#F2F1EE] flex items-center text-xs font-bold text-neutral-400 group-hover:text-brand-500 transition-colors gap-1">
-                    실습 바로가기 →
-                </div>
-            </a>
-
-        </div>
-    </main>
+    <main id="workbook-content" class="flex-1">
+<div class="course-grid">
+<a class="course-card gemini" href="p101_gemini2x.html"><div class="course-art gemini-art" role="img" aria-label="AI 대화 및 프롬프트"></div><div class="course-body"><p class="part">PART 1</p><h2>Gemini 200% 활용하기</h2><p>핵심 기능 · 프롬프트 · 딥리서치 · 노트북</p></div></a>
+<a class="course-card content-ai" href="p201_nanobanana.html"><div class="course-art content-art" role="img" aria-label="이미지, 영상, 음악 콘텐츠"></div><div class="course-body"><p class="part">PART 2</p><h2>AI로 콘텐츠 만들기</h2><p>이미지 · 영상 · 음악 제작</p></div></a>
+<a class="course-card workspace" href="p301_googledocs.html"><div class="course-art workspace-art" role="img" aria-label="메일, 문서 및 스프레드시트"></div><div class="course-body"><p class="part">PART 3</p><h2>Workspace + AI</h2><p>Gmail · Docs · Sheets 자동화</p></div></a>
+<a class="course-card agent" href="p401_gems.html"><div class="course-art agent-art" role="img" aria-label="AI 에이전트와 연결된 업무 흐름"></div><div class="course-body"><p class="part">PART 4</p><h2>Agentic AI</h2><p>나만의 AI 에이전트 제작</p></div></a>
+</div>
+</main>
 
     <!-- Footer -->
     <footer class="w-full border-t border-[#DDDBD5] bg-white py-6 text-center text-xs text-[#8A8881]">
